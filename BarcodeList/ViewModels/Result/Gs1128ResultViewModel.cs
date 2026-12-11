@@ -29,6 +29,17 @@ public partial class Gs1128ResultViewModel : ObservableObject, IQueryAttributabl
     [ObservableProperty]
     private ObservableCollection<BarcodeFolder> folders = new();
 
+    /// <summary>
+    /// プレビューを90度回転して縦向きに表示しているか。
+    /// 初期値は画面表示時に「横幅に収めると最小バー幅を確保できないか」で自動判定し、
+    /// その後はユーザーが回転ボタンで切り替えられる。
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(RotateButtonText))]
+    private bool isRotated;
+
+    public string RotateButtonText => IsRotated ? AppResources.Result_RotateBackButton : AppResources.Result_RotateButton;
+
     private readonly FolderService _folderService;
     private readonly AdFrequencyService _adFrequencyService;
     private readonly InterstitialAdService _interstitialAdService;
@@ -51,6 +62,12 @@ public partial class Gs1128ResultViewModel : ObservableObject, IQueryAttributabl
             var parsed = Gs1Parser.ParseRaw(Gs1Value);
             Elements = new ObservableCollection<Gs1Element>(parsed.Elements);
         }
+    }
+
+    [RelayCommand]
+    private void ToggleRotation()
+    {
+        IsRotated = !IsRotated;
     }
 
     /// <summary>

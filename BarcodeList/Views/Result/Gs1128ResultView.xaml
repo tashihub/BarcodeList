@@ -8,7 +8,7 @@
     Title="{x:Static strings:AppResources.Gs1Result_Title}"
     BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#121212}">
 
-    <ScrollView>
+    <ScrollView x:Name="pageScrollView">
         <VerticalStackLayout Padding="20" Spacing="18">
 
             <Label
@@ -30,6 +30,12 @@
                         x:Name="gs1GraphicsView"
                         HorizontalOptions="Center"
                         BackgroundColor="White" />
+
+                    <Button
+                        Text="{Binding RotateButtonText}"
+                        Command="{Binding ToggleRotationCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Primary}" />
 
                 </VerticalStackLayout>
             </Border>

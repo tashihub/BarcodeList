@@ -50,6 +50,22 @@ public partial class BarcodeResultViewModel : ObservableObject, IQueryAttributab
     /// </summary>
     public bool IsFixedLengthFormat => Format is BarcodeFormat.Ean13 or BarcodeFormat.Ean8 or BarcodeFormat.UpcA;
 
+    /// <summary>
+    /// プレビューを90度回転して縦向きに表示しているか。
+    /// 桁数の多いバーコードは横幅に収めるとバーが細くなり読み取れないことがあるため、
+    /// 縦向きにして画面の高さを使い、バーを太く表示できるようにする。
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(RotateButtonText))]
+    private bool isRotated;
+
+    /// <summary>
+    /// 回転ボタンを表示するか(回転して表示幅が広がる1次元バーコードのみ)。
+    /// </summary>
+    public bool CanRotate => BarcodeLayout.CanRotate(Format);
+
+    public string RotateButtonText => IsRotated ? AppResources.Result_RotateBackButton : AppResources.Result_RotateButton;
+
     private readonly FolderService _folderService;
     private readonly AdFrequencyService _adFrequencyService;
     private readonly InterstitialAdService _interstitialAdService;
@@ -82,7 +98,14 @@ public partial class BarcodeResultViewModel : ObservableObject, IQueryAttributab
             OnPropertyChanged(nameof(DisplayName));
             OnPropertyChanged(nameof(IsMatrixFormat));
             OnPropertyChanged(nameof(IsFixedLengthFormat));
+            OnPropertyChanged(nameof(CanRotate));
         }
+    }
+
+    [RelayCommand]
+    private void ToggleRotation()
+    {
+        IsRotated = !IsRotated;
     }
 
     [RelayCommand]

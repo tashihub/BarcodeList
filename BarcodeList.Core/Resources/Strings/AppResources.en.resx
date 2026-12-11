@@ -223,6 +223,8 @@ Effective date: July 20, 2026</value></data>
 	<data name="Result_DefaultTitle" xml:space="preserve"><value>Barcode Result</value></data>
 	<data name="Result_TitleFormat" xml:space="preserve"><value>{0} Result</value></data>
 	<data name="Result_Preview" xml:space="preserve"><value>Preview</value></data>
+	<data name="Result_RotateButton" xml:space="preserve"><value>Rotate vertically</value></data>
+	<data name="Result_RotateBackButton" xml:space="preserve"><value>Back to horizontal</value></data>
 	<data name="Result_RawData" xml:space="preserve"><value>Raw Data</value></data>
 	<data name="Result_FormatLabelFormat" xml:space="preserve"><value>Format: {0}</value></data>
 	<data name="Result_NameLabel" xml:space="preserve"><value>Name (optional)</value></data>

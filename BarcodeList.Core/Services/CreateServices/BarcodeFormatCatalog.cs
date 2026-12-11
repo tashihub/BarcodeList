@@ -153,6 +153,28 @@ namespace BarcodeList.Services.CreateServices
             return All.FirstOrDefault(f => f.Format == format);
         }
 
+        /// <summary>
+        /// 結果画面のzxing:BarcodeGeneratorViewが内部で使うのと同じZXing.BarcodeFormatへ変換する。
+        /// BarcodeWriterGenericで直接エンコードする箇所(作成時のエンコード確認、回転表示)で使う。
+        /// Allに登録されている形式のみ対応。
+        /// </summary>
+        public static global::ZXing.BarcodeFormat ToZXingFormat(BarcodeFormat format) => format switch
+        {
+            BarcodeFormat.QrCode => global::ZXing.BarcodeFormat.QR_CODE,
+            BarcodeFormat.Code128 => global::ZXing.BarcodeFormat.CODE_128,
+            BarcodeFormat.Code39 => global::ZXing.BarcodeFormat.CODE_39,
+            BarcodeFormat.Ean13 => global::ZXing.BarcodeFormat.EAN_13,
+            BarcodeFormat.Ean8 => global::ZXing.BarcodeFormat.EAN_8,
+            BarcodeFormat.UpcA => global::ZXing.BarcodeFormat.UPC_A,
+            BarcodeFormat.Itf => global::ZXing.BarcodeFormat.ITF,
+            BarcodeFormat.Codabar => global::ZXing.BarcodeFormat.CODABAR,
+            BarcodeFormat.Code93 => global::ZXing.BarcodeFormat.CODE_93,
+            BarcodeFormat.DataMatrix => global::ZXing.BarcodeFormat.DATA_MATRIX,
+            BarcodeFormat.Pdf417 => global::ZXing.BarcodeFormat.PDF_417,
+            BarcodeFormat.Aztec => global::ZXing.BarcodeFormat.AZTEC,
+            _ => global::ZXing.BarcodeFormat.CODE_128,
+        };
+
         private static string ValidateAsciiOnly(string value)
         {
             return Common.IsAsciiOnly(value) ? "" : AppResources.FormatValidate_NonAscii;

@@ -8,7 +8,7 @@
     Title="{x:Static strings:AppResources.Result_DefaultTitle}"
     BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#121212}">
 
-    <ScrollView>
+    <ScrollView x:Name="pageScrollView">
         <VerticalStackLayout Padding="20" Spacing="18">
 
             <Label
@@ -55,8 +55,31 @@
                                 <Setter Property="HorizontalOptions" Value="Center" />
 
                             </DataTrigger>
+
+                            <DataTrigger
+                                TargetType="zxing:BarcodeGeneratorView"
+                                Binding="{Binding IsRotated}"
+                                Value="True">
+
+                                <Setter Property="IsVisible" Value="False" />
+
+                            </DataTrigger>
                         </zxing:BarcodeGeneratorView.Triggers>
                     </zxing:BarcodeGeneratorView>
+
+                    <!-- 回転(縦向き)表示。BarcodeGeneratorViewは回転できないため、回転時のみGraphicsViewで自前描画する -->
+                    <GraphicsView
+                        x:Name="rotatedGraphicsView"
+                        IsVisible="{Binding IsRotated}"
+                        HorizontalOptions="Center"
+                        BackgroundColor="White" />
+
+                    <Button
+                        Text="{Binding RotateButtonText}"
+                        Command="{Binding ToggleRotationCommand}"
+                        IsVisible="{Binding CanRotate}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Primary}" />
                 </VerticalStackLayout>
             </Border>
 

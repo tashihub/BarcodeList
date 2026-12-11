@@ -125,7 +125,7 @@ public partial class BarcodeCreateViewModel : ObservableObject, IQueryAttributab
         {
             var writer = new global::ZXing.BarcodeWriterGeneric
             {
-                Format = ToZXingBarcodeFormat(SelectedFormat.Format),
+                Format = BarcodeFormatCatalog.ToZXingFormat(SelectedFormat.Format),
                 Options = new EncodingOptions { Margin = 10 }
             };
             writer.Encode(finalValue);
@@ -166,25 +166,4 @@ public partial class BarcodeCreateViewModel : ObservableObject, IQueryAttributab
             _interstitialAdService.LoadAndShow();
         }
     }
-
-    /// <summary>
-    /// 結果画面のzxing:BarcodeGeneratorViewが内部で使うのと同じZXing.BarcodeFormatへ変換する。
-    /// BarcodeFormatCatalog.Allに登録されている形式のみ対応。
-    /// </summary>
-    private static global::ZXing.BarcodeFormat ToZXingBarcodeFormat(BarcodeFormat format) => format switch
-    {
-        BarcodeFormat.QrCode => global::ZXing.BarcodeFormat.QR_CODE,
-        BarcodeFormat.Code128 => global::ZXing.BarcodeFormat.CODE_128,
-        BarcodeFormat.Code39 => global::ZXing.BarcodeFormat.CODE_39,
-        BarcodeFormat.Ean13 => global::ZXing.BarcodeFormat.EAN_13,
-        BarcodeFormat.Ean8 => global::ZXing.BarcodeFormat.EAN_8,
-        BarcodeFormat.UpcA => global::ZXing.BarcodeFormat.UPC_A,
-        BarcodeFormat.Itf => global::ZXing.BarcodeFormat.ITF,
-        BarcodeFormat.Codabar => global::ZXing.BarcodeFormat.CODABAR,
-        BarcodeFormat.Code93 => global::ZXing.BarcodeFormat.CODE_93,
-        BarcodeFormat.DataMatrix => global::ZXing.BarcodeFormat.DATA_MATRIX,
-        BarcodeFormat.Pdf417 => global::ZXing.BarcodeFormat.PDF_417,
-        BarcodeFormat.Aztec => global::ZXing.BarcodeFormat.AZTEC,
-        _ => global::ZXing.BarcodeFormat.CODE_128,
-    };
 }

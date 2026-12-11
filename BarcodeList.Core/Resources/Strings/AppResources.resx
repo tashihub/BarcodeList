@@ -223,6 +223,8 @@
 	<data name="Result_DefaultTitle" xml:space="preserve"><value>バーコード結果</value></data>
 	<data name="Result_TitleFormat" xml:space="preserve"><value>{0}結果</value></data>
 	<data name="Result_Preview" xml:space="preserve"><value>プレビュー</value></data>
+	<data name="Result_RotateButton" xml:space="preserve"><value>縦向きに回転</value></data>
+	<data name="Result_RotateBackButton" xml:space="preserve"><value>横向きに戻す</value></data>
 	<data name="Result_RawData" xml:space="preserve"><value>生データ</value></data>
 	<data name="Result_FormatLabelFormat" xml:space="preserve"><value>形式：{0}</value></data>
 	<data name="Result_NameLabel" xml:space="preserve"><value>名前(任意)</value></data>
