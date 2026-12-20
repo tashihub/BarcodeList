@@ -16,35 +16,30 @@ namespace BarcodeList.ViewModels.Create;
 
 /// <summary>
 /// 単一値を入力するだけで作成できる全フォーマット(QR/Code39/Code128/EAN13/EAN8/UPC-A/ITF/Codabar/Code93/DataMatrix/PDF417/Aztec)
-/// 共通の作成画面。作成メニューからは必ずフォーマットを指定して遷移してくるので、
-/// その場合はフォーマット選択欄を隠し、そのフォーマット専用の画面のように見せる。
+/// 共通の作成画面。作成メニューから必ずフォーマットを指定して遷移してくる。
 /// GS1-128は複数AI要素の入力が必要なため、Gs1128CreateViewModelを別途使う。
 /// </summary>
 public partial class BarcodeCreateViewModel : ObservableObject, IQueryAttributable
 {
-    public IReadOnlyList<BarcodeFormatDefinition> Formats { get; } = BarcodeFormatCatalog.All;
-
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Placeholder))]
     [NotifyPropertyChangedFor(nameof(FormatHint))]
     [NotifyPropertyChangedFor(nameof(Keyboard))]
     [NotifyPropertyChangedFor(nameof(EntryMaxLength))]
     [NotifyPropertyChangedFor(nameof(Title))]
+    [NotifyPropertyChangedFor(nameof(IsMatrixFormat))]
+    [NotifyPropertyChangedFor(nameof(PreviewValue))]
+    [NotifyPropertyChangedFor(nameof(IsPreviewSample))]
     private BarcodeFormatDefinition selectedFormat;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewValue))]
+    [NotifyPropertyChangedFor(nameof(IsPreviewSample))]
     private string inputValue = "";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasError))]
     private string errorMessage = "";
-
-    /// <summary>作成メニューの特定フォーマットから遷移してきた場合はtrue。フォーマット選択欄を隠す。</summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowFormatPicker))]
-    private bool isFormatFixed;
-
-    public bool ShowFormatPicker => !IsFormatFixed;
 
     public bool HasError => !string.IsNullOrWhiteSpace(ErrorMessage);
 
@@ -52,7 +47,14 @@ public partial class BarcodeCreateViewModel : ObservableObject, IQueryAttributab
     public string FormatHint => SelectedFormat?.FormatHint ?? "";
     public Keyboard Keyboard => SelectedFormat?.NumericKeyboard == true ? Keyboard.Numeric : Keyboard.Default;
     public int EntryMaxLength => SelectedFormat?.MaxLength > 0 ? SelectedFormat.MaxLength : int.MaxValue;
-    public string Title => SelectedFormat != null ? string.Format(AppResources.Create_TitleFormat, SelectedFormat.DisplayName) : AppResources.Create_DefaultTitle;
+    public string Title => SelectedFormat?.DisplayName ?? "";
+    public bool IsMatrixFormat => SelectedFormat?.Format is BarcodeFormat.QrCode or BarcodeFormat.DataMatrix or BarcodeFormat.Aztec;
+
+    /// <summary>入力欄の上に図柄で見せる値。作成できる値になるまでは見本を見せる。</summary>
+    public string PreviewValue => ValidInputOrNull() ?? SelectedFormat?.SampleValue ?? "";
+
+    /// <summary>PreviewValueが見本(まだ作成できる値が入力されていない)かどうか。見本は薄く表示する。</summary>
+    public bool IsPreviewSample => ValidInputOrNull() == null;
 
     private readonly DatabaseService _databaseService;
     private readonly AdFrequencyService _adFrequencyService;
@@ -66,7 +68,7 @@ public partial class BarcodeCreateViewModel : ObservableObject, IQueryAttributab
         _databaseService = databaseService;
         _adFrequencyService = adFrequencyService;
         _interstitialAdService = interstitialAdService;
-        selectedFormat = Formats[0];
+        selectedFormat = BarcodeFormatCatalog.All[0];
     }
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
@@ -80,9 +82,21 @@ public partial class BarcodeCreateViewModel : ObservableObject, IQueryAttributab
             }
         }
 
-        IsFormatFixed = true;
         InputValue = "";
         ErrorMessage = "";
+    }
+
+    /// <summary>今の入力で作成されるバーコードの値。まだ作成できない入力の場合はnull。</summary>
+    private string? ValidInputOrNull()
+    {
+        if (SelectedFormat == null || string.IsNullOrWhiteSpace(InputValue))
+            return null;
+
+        var normalized = SelectedFormat.Normalize(InputValue);
+        if (!string.IsNullOrEmpty(SelectedFormat.Validate(normalized)))
+            return null;
+
+        return SelectedFormat.AppendCheckDigit?.Invoke(normalized) ?? normalized;
     }
 
     partial void OnSelectedFormatChanged(BarcodeFormatDefinition value)

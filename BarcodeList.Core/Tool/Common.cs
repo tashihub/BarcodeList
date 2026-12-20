@@ -33,6 +33,20 @@ namespace BarcodeList.Tool
         }
 
         /// <summary>
+        /// 一覧用の短い日付。今日は時刻、今年は月日、それより前は年月日だけを出す。
+        /// </summary>
+        public static string FormatShortDate(DateTime value, DateTime now)
+        {
+            // "M/d"の/は表示言語によって別の記号に変わるため、言語によらず同じ見た目に固定する
+            var culture = System.Globalization.CultureInfo.InvariantCulture;
+
+            if (value.Date == now.Date)
+                return value.ToString("H:mm", culture);
+
+            return value.ToString(value.Year == now.Year ? "M/d" : "yyyy/M/d", culture);
+        }
+
+        /// <summary>
         /// 値がhttp(s)のURLかどうかを判定する。
         /// </summary>
         public static bool IsWebUrl(string value)

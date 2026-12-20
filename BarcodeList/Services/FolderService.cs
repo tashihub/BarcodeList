@@ -21,8 +21,10 @@ namespace BarcodeList.Services
         {
             // フォルダ名を入力するためのプロンプトを表示
             var folderName = await Shell.Current.DisplayPromptAsync(
-                AppResources.Common_FolderCreatePromptTitle,
-                AppResources.Common_FolderCreatePromptMessage);
+                AppResources.Common_NewFolder,
+                AppResources.Common_FolderCreatePromptMessage,
+                AppResources.Common_OK,
+                AppResources.Common_Cancel);
 
             if (string.IsNullOrWhiteSpace(folderName)) 
             {

@@ -15,9 +15,11 @@ public partial class BarcodeCreateView : ContentPage
     /// <summary>
     /// 入力欄にフォーカス(ソフトキーボード表示)が残ったまま作成コマンドで画面遷移すると、
     /// 端末によってはクラッシュするため、遷移前に明示的にフォーカスを外す。
+    /// フォーカスを外すだけではキーボードが残り、結果画面の下半分を隠すことがあるため、キーボードも閉じる。
     /// </summary>
     private void OnCreateClicked(object sender, EventArgs e)
     {
+        _ = valueEntry.HideSoftInputAsync(CancellationToken.None);
         valueEntry.Unfocus();
     }
 }

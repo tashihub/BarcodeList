@@ -19,7 +19,7 @@ namespace BarcodeList.Services.CreateServices
             new(
                 Format: BarcodeFormat.QrCode,
                 DisplayName: AppResources.Format_QrCode_Name,
-                Placeholder: AppResources.Format_QrCode_Placeholder,
+                Placeholder: "https://example.com",
                 FormatHint: AppResources.Format_FreeText_Hint,
                 NumericKeyboard: false,
                 MaxLength: 0,
@@ -29,7 +29,7 @@ namespace BarcodeList.Services.CreateServices
             new(
                 Format: BarcodeFormat.Code128,
                 DisplayName: AppResources.Format_Code128_Name,
-                Placeholder: AppResources.Format_AlphaNumPlaceholder,
+                Placeholder: "ABC123",
                 FormatHint: AppResources.Format_AsciiOnly_Hint,
                 NumericKeyboard: false,
                 MaxLength: 0,
@@ -39,7 +39,7 @@ namespace BarcodeList.Services.CreateServices
             new(
                 Format: BarcodeFormat.Code39,
                 DisplayName: AppResources.Format_Code39_Name,
-                Placeholder: AppResources.Format_Code39_Placeholder,
+                Placeholder: "ABC-123",
                 FormatHint: AppResources.Format_Code39_Hint,
                 NumericKeyboard: false,
                 MaxLength: 0,
@@ -49,7 +49,7 @@ namespace BarcodeList.Services.CreateServices
             new(
                 Format: BarcodeFormat.Ean13,
                 DisplayName: AppResources.Format_Ean13_Name,
-                Placeholder: AppResources.Format_Ean13_Placeholder,
+                Placeholder: "490123456789",
                 FormatHint: AppResources.Format_Ean13_Hint,
                 NumericKeyboard: true,
                 MaxLength: 12,
@@ -60,7 +60,7 @@ namespace BarcodeList.Services.CreateServices
             new(
                 Format: BarcodeFormat.Ean8,
                 DisplayName: AppResources.Format_Ean8_Name,
-                Placeholder: AppResources.Format_Ean8_Placeholder,
+                Placeholder: "4901234",
                 FormatHint: AppResources.Format_Ean8_Hint,
                 NumericKeyboard: true,
                 MaxLength: 7,
@@ -71,7 +71,7 @@ namespace BarcodeList.Services.CreateServices
             new(
                 Format: BarcodeFormat.UpcA,
                 DisplayName: AppResources.Format_UpcA_Name,
-                Placeholder: AppResources.Format_UpcA_Placeholder,
+                Placeholder: "03600029145",
                 FormatHint: AppResources.Format_UpcA_Hint,
                 NumericKeyboard: true,
                 MaxLength: 11,
@@ -82,7 +82,7 @@ namespace BarcodeList.Services.CreateServices
             new(
                 Format: BarcodeFormat.Itf,
                 DisplayName: AppResources.Format_Itf_Name,
-                Placeholder: AppResources.Format_Itf_Placeholder,
+                Placeholder: "12345678",
                 FormatHint: AppResources.Format_Itf_Hint,
                 NumericKeyboard: true,
                 MaxLength: 0,
@@ -92,7 +92,7 @@ namespace BarcodeList.Services.CreateServices
             new(
                 Format: BarcodeFormat.Codabar,
                 DisplayName: AppResources.Format_Codabar_Name,
-                Placeholder: AppResources.Format_Codabar_Placeholder,
+                Placeholder: "A123456A",
                 FormatHint: AppResources.Format_Codabar_Hint,
                 NumericKeyboard: false,
                 MaxLength: 0,
@@ -102,7 +102,7 @@ namespace BarcodeList.Services.CreateServices
             new(
                 Format: BarcodeFormat.Code93,
                 DisplayName: AppResources.Format_Code93_Name,
-                Placeholder: AppResources.Format_AlphaNumPlaceholder,
+                Placeholder: "ABC123",
                 FormatHint: AppResources.Format_AsciiOnly_Hint,
                 NumericKeyboard: false,
                 MaxLength: 0,
@@ -112,8 +112,8 @@ namespace BarcodeList.Services.CreateServices
             new(
                 Format: BarcodeFormat.DataMatrix,
                 DisplayName: AppResources.Format_DataMatrix_Name,
-                Placeholder: AppResources.Format_DataMatrix_Placeholder,
-                FormatHint: AppResources.Format_DataMatrix_Hint,
+                Placeholder: "ABC123",
+                FormatHint: AppResources.Format_AsciiOnly_Hint,
                 NumericKeyboard: false,
                 MaxLength: 0,
                 Normalize: v => v,
@@ -122,8 +122,8 @@ namespace BarcodeList.Services.CreateServices
             new(
                 Format: BarcodeFormat.Pdf417,
                 DisplayName: AppResources.Format_Pdf417_Name,
-                Placeholder: AppResources.Format_DataMatrix_Placeholder,
-                FormatHint: AppResources.Format_Pdf417_Hint,
+                Placeholder: "ABC123",
+                FormatHint: AppResources.Format_AsciiOnly_Hint,
                 NumericKeyboard: false,
                 MaxLength: 0,
                 Normalize: v => v,
@@ -132,7 +132,7 @@ namespace BarcodeList.Services.CreateServices
             new(
                 Format: BarcodeFormat.Aztec,
                 DisplayName: AppResources.Format_Aztec_Name,
-                Placeholder: AppResources.Format_DataMatrix_Placeholder,
+                Placeholder: "ABC123",
                 FormatHint: AppResources.Format_FreeText_Hint,
                 NumericKeyboard: false,
                 MaxLength: 0,

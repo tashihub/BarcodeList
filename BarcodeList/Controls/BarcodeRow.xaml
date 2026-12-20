@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BarcodeList.Controls.BarcodeRow"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:BarcodeList.Controls"
+    xmlns:models="clr-namespace:BarcodeList.Models"
+    xmlns:strings="clr-namespace:BarcodeList.Resources.Strings;assembly=BarcodeList.Core"
+    x:Name="row"
+    x:DataType="models:SavedBarcode"
+    Padding="16,0,16,8">
+
+    <Border Style="{StaticResource TileStyle}">
+        <Grid ColumnDefinitions="*,Auto" HeightRequest="72">
+            <Grid>
+                <Grid Padding="14,0,0,0" ColumnDefinitions="56,*,Auto" ColumnSpacing="14">
+                    <controls:SymbolView
+                        HeightRequest="40"
+                        VerticalOptions="Center"
+                        Format="{Binding BarcodeFormat}"
+                        IsGs1="{Binding IsGs1}"
+                        Value="{Binding BarcodeValue}"
+                        InkColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label
+                            Text="{Binding DisplayTitle}"
+                            LineBreakMode="TailTruncation"
+                            MaxLines="1"
+                            AutomationProperties.IsInAccessibleTree="False" />
+                        <Label Text="{Binding DisplaySubtitle}" Style="{StaticResource MetaLabelStyle}" LineBreakMode="TailTruncation" MaxLines="1" />
+                    </VerticalStackLayout>
+
+                    <Label
+                        Grid.Column="2"
+                        Text="{Binding CreatedAtText}"
+                        Style="{StaticResource MetaLabelStyle}"
+                        VerticalOptions="Center" />
+                </Grid>
+
+                <controls:TapArea
+                    SemanticProperties.Description="{Binding DisplayTitle}"
+                    Command="{Binding Source={x:Reference row}, Path=OpenCommand, x:DataType=controls:BarcodeRow}"
+                    CommandParameter="{Binding .}" />
+            </Grid>
+
+            <controls:IconButton
+                Grid.Column="1"
+                WidthRequest="44"
+                VerticalOptions="Center"
+                Icon="{x:Static controls:Icons.More}"
+                IconColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}"
+                Description="{x:Static strings:AppResources.Common_More}"
+                Command="{Binding Source={x:Reference row}, Path=MenuCommand, x:DataType=controls:BarcodeRow}"
+                CommandParameter="{Binding .}" />
+        </Grid>
+    </Border>
+</ContentView>

@@ -3,147 +3,45 @@
     x:Class="BarcodeList.Views.Result.Gs1128ResultView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:tool="clr-namespace:BarcodeList.Tool;assembly=BarcodeList.Core"
+    xmlns:controls="clr-namespace:BarcodeList.Controls"
     xmlns:strings="clr-namespace:BarcodeList.Resources.Strings;assembly=BarcodeList.Core"
-    Title="{x:Static strings:AppResources.Gs1Result_Title}"
-    BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#121212}">
+    Title="{x:Static strings:AppResources.Format_Gs1128_Name}">
 
     <ScrollView x:Name="pageScrollView">
-        <VerticalStackLayout Padding="20" Spacing="18">
+        <VerticalStackLayout x:Name="pageStack" Padding="16,12,16,24" Spacing="16">
 
-            <Label
-                Text="{x:Static strings:AppResources.Gs1Result_Title}"
-                FontSize="28"
-                FontAttributes="Bold"
-                TextColor="{AppThemeBinding Light=#222222, Dark=#FFFFFF}" />
-
-            <!-- プレビュー -->
-            <Border Style="{StaticResource CardResultBorderStyle}">
-                <VerticalStackLayout Spacing="16">
-                    <Label
-                        Text="{x:Static strings:AppResources.Result_Preview}"
-                        FontSize="18"
-                        FontAttributes="Bold"
-                        HorizontalOptions="Center" />
-
-                    <GraphicsView
-                        x:Name="gs1GraphicsView"
-                        HorizontalOptions="Center"
-                        BackgroundColor="White" />
-
-                    <Button
-                        Text="{Binding RotateButtonText}"
-                        Command="{Binding ToggleRotationCommand}"
-                        BackgroundColor="Transparent"
-                        TextColor="{StaticResource Primary}" />
-
-                </VerticalStackLayout>
-            </Border>
-
-            <!-- AIコード -->
-            <Border Style="{StaticResource CardResultBorderStyle}">
-
-                <VerticalStackLayout Spacing="14">
-
-                    <Label
-                        Text="{x:Static strings:AppResources.Gs1Result_AiCodeTitle}"
-                        FontSize="22"
-                        FontAttributes="Bold" />
-
-                    <CollectionView ItemsSource="{Binding Elements}">
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate x:DataType="tool:Gs1Element">
-                                <Grid ColumnDefinitions="70,*" RowDefinitions="Auto,Auto" RowSpacing="4" Padding="0,6">
-                                    <Label
-                                        Grid.RowSpan="2"
-                                        Text="{Binding Ai}"
-                                        FontSize="22"
-                                        FontAttributes="Bold"
-                                        TextColor="{StaticResource Primary}" />
-
-                                    <Label
-                                        Grid.Column="1"
-                                        Text="{Binding Name}"
-                                        FontSize="13"
-                                        TextColor="Gray" />
-
-                                    <Label
-                                        Grid.Row="1"
-                                        Grid.Column="1"
-                                        Text="{Binding Value}"
-                                        FontSize="18"
-                                        FontAttributes="Bold"
-                                        LineBreakMode="CharacterWrap" />
-                                </Grid>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
-
-                </VerticalStackLayout>
-            </Border>
-
-            <!-- 生データ -->
-            <Border Style="{StaticResource CardResultBorderStyle}">
-                <VerticalStackLayout Spacing="8">
-                    <Label
-                        Text="{x:Static strings:AppResources.Result_RawData}"
-                        FontSize="13"
-                        TextColor="Gray" />
-
-                    <Label
-                        Text="{Binding Gs1Value}"
-                        FontSize="18"
-                        FontAttributes="Bold"
-                        LineBreakMode="CharacterWrap" />
-
-                    <Label
-                        Text="{x:Static strings:AppResources.Gs1Result_FormatLabel}"
-                        FontSize="12"
-                        TextColor="Gray" />
-                </VerticalStackLayout>
-            </Border>
-
-            <!-- 名前 -->
-            <Border Style="{StaticResource CardResultBorderStyle}">
-                <VerticalStackLayout Spacing="8">
-                    <Label
-                        Text="{x:Static strings:AppResources.Result_NameLabel}"
-                        FontSize="16"
-                        FontAttributes="Bold" />
-
-                    <Entry
-                        Text="{Binding Name}"
-                        Placeholder="{x:Static strings:AppResources.Result_NamePlaceholder}" />
-                </VerticalStackLayout>
-            </Border>
-
-            <!-- 保存先フォルダ -->
-            <Border Style="{StaticResource CardResultBorderStyle}">
-
-                <VerticalStackLayout Spacing="12">
-                    <Label
-                        Text="{x:Static strings:AppResources.Result_SaveFolderLabel}"
-                        FontSize="16"
-                        FontAttributes="Bold" />
-
-                    <Picker
-                        Title="{x:Static strings:AppResources.Common_SelectFolderPickerTitle}"
-                        ItemsSource="{Binding Folders}"
-                        ItemDisplayBinding="{Binding Name}"
-                        SelectedItem="{Binding SelectedFolder}" />
-
-                    <Button
-                        Text="{x:Static strings:AppResources.Common_AddNewFolderButton}"
-                        Command="{Binding CreateFolderCommand}"
-                        BackgroundColor="Transparent"
-                        TextColor="{StaticResource Primary}" />
-                </VerticalStackLayout>
+            <!-- ダークテーマでも読み取れるよう、バーコードの下地は常に白にする -->
+            <Border BackgroundColor="White" Style="{StaticResource TileStyle}">
+                <GraphicsView
+                    x:Name="gs1GraphicsView"
+                    HorizontalOptions="Center"
+                    BackgroundColor="White" />
             </Border>
 
             <Button
-                Text="{x:Static strings:AppResources.Gs1Result_SaveButton}"
-                Command="{Binding SaveCommand}"
-                Style="{StaticResource SaveButtonStyle}" />
+                x:Name="rotateButton"
+                Text="{Binding RotateButtonText}"
+                Command="{Binding ToggleRotationCommand}"
+                HorizontalOptions="Center"
+                Style="{StaticResource TextButtonStyle}" />
+
+            <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Elements}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="16,10" Style="{StaticResource TileStyle}">
+                            <controls:Gs1ElementRow />
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- 内訳に分けきれなかった場合だけ、元の値をそのまま見せる -->
+            <Label
+                Text="{Binding Gs1Value}"
+                LineBreakMode="CharacterWrap"
+                IsVisible="{Binding ShowRawValue}" />
+
+            <controls:SaveForm Margin="0,16,0,0" />
 
         </VerticalStackLayout>
     </ScrollView>

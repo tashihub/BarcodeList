@@ -1,4 +1,5 @@
-﻿using SQLite;
+﻿using BarcodeList.Resources.Strings;
+using SQLite;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -19,6 +20,12 @@ namespace BarcodeList.Models
 
         public DateTime CreatedAt { get; set; }
 
+        /// <summary>フォルダ一覧に出す、中のバーコードの件数。</summary>
+        [Ignore]
+        public int Count { get; set; }
+
+        [Ignore]
+        public string CountText => string.Format(AppResources.Folder_CountFormat, Count);
     }
 
 

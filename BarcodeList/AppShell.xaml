@@ -11,27 +11,27 @@
         <ShellContent
             Title="{x:Static strings:AppResources.Tab_Create}"
             ContentTemplate="{DataTemplate local:BarcodeCreateMenuView}"
-            Icon="create.png"
+            Icon="tab_create.png"
             Route="CreatePage" />
         <ShellContent
             Title="{x:Static strings:AppResources.Tab_Scan}"
             ContentTemplate="{DataTemplate local:BarcodeReaderView}"
-            Icon="scan.png"
+            Icon="tab_scan.png"
             Route="MainPage" />
         <ShellContent
             Title="{x:Static strings:AppResources.Tab_Folder}"
             ContentTemplate="{DataTemplate local:FolderView}"
-            Icon="folder.png"
+            Icon="tab_folder.png"
             Route="FolderPage" />
         <ShellContent
             Title="{x:Static strings:AppResources.Tab_History}"
             ContentTemplate="{DataTemplate local:HistoryView}"
-            Icon="history.png"
+            Icon="tab_history.png"
             Route="HistoryPage" />
         <ShellContent
             Title="{x:Static strings:AppResources.Tab_Settings}"
             ContentTemplate="{DataTemplate local:SettingsView}"
-            Icon="setting.png"
+            Icon="tab_settings.png"
             Route="SettingsPage" />
     </TabBar>
 </Shell>

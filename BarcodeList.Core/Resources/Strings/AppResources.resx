@@ -102,20 +102,17 @@
 	<data name="Common_OK" xml:space="preserve"><value>OK</value></data>
 	<data name="Common_Cancel" xml:space="preserve"><value>キャンセル</value></data>
 	<data name="Common_Delete" xml:space="preserve"><value>削除</value></data>
-	<data name="Common_RenameSwipeAction" xml:space="preserve"><value>名前を編集</value></data>
+	<data name="Common_More" xml:space="preserve"><value>メニュー</value></data>
 	<data name="Common_RenamePromptTitle" xml:space="preserve"><value>名前を編集</value></data>
-	<data name="Common_RenamePromptMessage" xml:space="preserve"><value>バーコードの名前を入力してください(空にすると名前なしになります)</value></data>
+	<data name="Common_RenamePromptMessage" xml:space="preserve"><value>空欄にすると名前なし</value></data>
 	<data name="Common_CreateButton" xml:space="preserve"><value>作成</value></data>
-	<data name="Common_FolderNotSelectedTitle" xml:space="preserve"><value>フォルダ未選択</value></data>
-	<data name="Common_FolderNotSelectedMessage" xml:space="preserve"><value>保存するフォルダを選択してください。</value></data>
-	<data name="Common_SaveSuccessTitle" xml:space="preserve"><value>保存完了</value></data>
-	<data name="Common_SaveSuccessMessage" xml:space="preserve"><value>バーコードをフォルダ「{0}」に保存しました。</value></data>
-	<data name="Common_SaveFailureTitle" xml:space="preserve"><value>保存失敗</value></data>
-	<data name="Common_SaveFailureMessage" xml:space="preserve"><value>バーコードの保存に失敗しました。</value></data>
-	<data name="Common_SelectFolderPickerTitle" xml:space="preserve"><value>フォルダを選択</value></data>
-	<data name="Common_AddNewFolderButton" xml:space="preserve"><value>＋ 新しいフォルダを作成</value></data>
-	<data name="Common_FolderCreatePromptTitle" xml:space="preserve"><value>フォルダ作成</value></data>
-	<data name="Common_FolderCreatePromptMessage" xml:space="preserve"><value>フォルダ名を入力してください</value></data>
+	<data name="Common_Save" xml:space="preserve"><value>保存</value></data>
+	<data name="Common_FolderNotSelectedMessage" xml:space="preserve"><value>フォルダを選んでください</value></data>
+	<data name="Common_SaveSuccessMessage" xml:space="preserve"><value>「{0}」に保存しました</value></data>
+	<data name="Common_SaveFailureMessage" xml:space="preserve"><value>保存できませんでした</value></data>
+	<data name="Common_SelectFolderPickerTitle" xml:space="preserve"><value>フォルダ</value></data>
+	<data name="Common_NewFolder" xml:space="preserve"><value>新しいフォルダ</value></data>
+	<data name="Common_FolderCreatePromptMessage" xml:space="preserve"><value>フォルダ名</value></data>
 
 	<!-- Tabs -->
 	<data name="Tab_Create" xml:space="preserve"><value>作成</value></data>
@@ -125,33 +122,21 @@
 	<data name="Tab_Settings" xml:space="preserve"><value>設定</value></data>
 
 	<!-- Settings -->
-	<data name="Settings_Description" xml:space="preserve"><value>アプリの設定を管理します</value></data>
-	<data name="Settings_RemoveAdsTitle" xml:space="preserve"><value>広告を削除</value></data>
-	<data name="Settings_RemoveAdsDescription" xml:space="preserve"><value>購入すると広告が表示されなくなります</value></data>
-	<data name="Settings_RemoveAdsButton" xml:space="preserve"><value>広告を削除する</value></data>
+	<data name="Settings_RemoveAdsButton" xml:space="preserve"><value>広告を削除</value></data>
 	<data name="Settings_RestorePurchasesButton" xml:space="preserve"><value>購入を復元</value></data>
-	<data name="Settings_AppInfoTitle" xml:space="preserve"><value>アプリ情報</value></data>
-	<data name="Settings_AppVersionFormat" xml:space="preserve"><value>バージョン {0}</value></data>
-	<data name="Settings_ComingSoonTitle" xml:space="preserve"><value>準備中</value></data>
-	<data name="Settings_ComingSoonMessage" xml:space="preserve"><value>この機能は現在準備中です。今しばらくお待ちください。</value></data>
-	<data name="Settings_AdsRemovedStatus" xml:space="preserve"><value>広告は削除されています。ご購入ありがとうございます。</value></data>
-	<data name="Settings_PurchaseSuccessTitle" xml:space="preserve"><value>購入完了</value></data>
-	<data name="Settings_PurchaseSuccessMessage" xml:space="preserve"><value>広告を削除しました。ご購入ありがとうございます。</value></data>
-	<data name="Settings_PurchaseFailedTitle" xml:space="preserve"><value>購入失敗</value></data>
-	<data name="Settings_PurchaseFailedMessage" xml:space="preserve"><value>購入処理に失敗しました。時間をおいて再度お試しください。</value></data>
-	<data name="Settings_RestoreSuccessTitle" xml:space="preserve"><value>復元完了</value></data>
-	<data name="Settings_RestoreSuccessMessage" xml:space="preserve"><value>購入情報を復元しました。</value></data>
-	<data name="Settings_RestoreNothingTitle" xml:space="preserve"><value>購入情報なし</value></data>
-	<data name="Settings_RestoreNothingMessage" xml:space="preserve"><value>復元できる購入情報が見つかりませんでした。</value></data>
-	<data name="Settings_PurchaseNotSupportedMessage" xml:space="preserve"><value>この環境では課金機能を利用できません。</value></data>
+	<data name="Settings_Version" xml:space="preserve"><value>バージョン</value></data>
+	<data name="Settings_AdsRemovedStatus" xml:space="preserve"><value>広告は削除済み</value></data>
+	<data name="Settings_PurchaseSuccessMessage" xml:space="preserve"><value>広告を削除しました。ご購入ありがとうございます</value></data>
+	<data name="Settings_PurchaseFailedMessage" xml:space="preserve"><value>処理できませんでした。時間をおいてもう一度お試しください</value></data>
+	<data name="Settings_RestoreSuccessMessage" xml:space="preserve"><value>購入を復元しました</value></data>
+	<data name="Settings_RestoreNothingMessage" xml:space="preserve"><value>復元できる購入がありません</value></data>
+	<data name="Settings_PurchaseNotSupportedMessage" xml:space="preserve"><value>この端末では購入できません</value></data>
 
 	<data name="Settings_LanguageTitle" xml:space="preserve"><value>言語</value></data>
-	<data name="Settings_LanguageDescription" xml:space="preserve"><value>表示言語を選択します。変更はアプリを再起動すると反映されます。</value></data>
-	<data name="Settings_LanguageSystemDefault" xml:space="preserve"><value>端末の設定に従う</value></data>
+	<data name="Settings_LanguageSystemDefault" xml:space="preserve"><value>端末の設定</value></data>
 	<data name="Settings_LanguageJapanese" xml:space="preserve"><value>日本語</value></data>
 	<data name="Settings_LanguageEnglish" xml:space="preserve"><value>English</value></data>
-	<data name="Settings_LanguageRestartTitle" xml:space="preserve"><value>再起動が必要です</value></data>
-	<data name="Settings_LanguageRestartMessage" xml:space="preserve"><value>表示言語の変更はアプリを再起動すると反映されます。</value></data>
+	<data name="Settings_LanguageRestartMessage" xml:space="preserve"><value>アプリを再起動すると切り替わります</value></data>
 
 	<data name="Settings_PrivacyPolicyButton" xml:space="preserve"><value>プライバシーポリシー</value></data>
 	<data name="PrivacyPolicy_Title" xml:space="preserve"><value>プライバシーポリシー</value></data>
@@ -178,78 +163,43 @@
 制定日: 2026年7月20日</value></data>
 
 	<!-- Folder -->
-	<data name="Folder_Description" xml:space="preserve"><value>保存したバーコードをフォルダ別に表示します</value></data>
-	<data name="Folder_NewFolderToolbar" xml:space="preserve"><value>新規フォルダ</value></data>
 	<data name="Folder_EmptyView" xml:space="preserve"><value>フォルダがありません</value></data>
+	<data name="Folder_CountFormat" xml:space="preserve"><value>{0}件</value></data>
+	<data name="Folder_DeleteConfirmTitle" xml:space="preserve"><value>「{0}」を削除しますか？</value></data>
+	<data name="Folder_DeleteConfirmMessage" xml:space="preserve"><value>中の{0}件も見られなくなります</value></data>
 
 	<!-- FolderDetail -->
-	<data name="FolderDetail_Title" xml:space="preserve"><value>フォルダ詳細</value></data>
-	<data name="FolderDetail_Description" xml:space="preserve"><value>作成・フォルダバーコード一覧</value></data>
 	<data name="FolderDetail_EmptyView" xml:space="preserve"><value>バーコードがありません</value></data>
 
 	<!-- History -->
-	<data name="History_Description" xml:space="preserve"><value>作成・スキャンしたバーコード一覧</value></data>
 	<data name="History_DeleteAllToolbar" xml:space="preserve"><value>全削除</value></data>
 	<data name="History_EmptyView" xml:space="preserve"><value>履歴がありません</value></data>
-	<data name="History_DeleteAllConfirmTitle" xml:space="preserve"><value>履歴を全削除</value></data>
-	<data name="History_DeleteAllConfirmMessage" xml:space="preserve"><value>履歴をすべて削除します。よろしいですか?(フォルダに保存したバーコードは削除されません)</value></data>
+	<data name="History_DeleteAllConfirmTitle" xml:space="preserve"><value>履歴をすべて削除しますか？</value></data>
+	<data name="History_DeleteAllConfirmMessage" xml:space="preserve"><value>フォルダに保存したものは残ります</value></data>
 
 	<!-- CreateMenu -->
-	<data name="CreateMenu_Description" xml:space="preserve"><value>作成したいバーコードの種類を選択してください</value></data>
-	<data name="CreateMenu_Gs1Title" xml:space="preserve"><value>GS1-128</value></data>
-	<data name="CreateMenu_Gs1Subtitle" xml:space="preserve"><value>GTIN・ロット番号・期限などのAIコード用</value></data>
 
 	<!-- Scan -->
-	<data name="Scan_HeaderTitle" xml:space="preserve"><value>バーコードスキャン</value></data>
-	<data name="Scan_ResultTitle" xml:space="preserve"><value>スキャン結果</value></data>
-	<data name="Scan_RawDataLabel" xml:space="preserve"><value>生データ</value></data>
-	<data name="Scan_BarcodeTypeLabel" xml:space="preserve"><value>バーコード種別</value></data>
-	<data name="Scan_KindGs1" xml:space="preserve"><value>GS1バーコード</value></data>
-	<data name="Scan_KindNormal" xml:space="preserve"><value>通常バーコード</value></data>
-	<data name="Scan_Gs1ReliabilityText" xml:space="preserve"><value>簡易解析:正確な解析ではない場合があります。</value></data>
-	<data name="Scan_AiAnalysisTitle" xml:space="preserve"><value>AIコード解析</value></data>
-	<data name="Scan_SaveButton" xml:space="preserve"><value>このスキャン結果を保存</value></data>
+	<data name="Scan_Gs1ReliabilityText" xml:space="preserve"><value>内訳は推定です</value></data>
+	<data name="Scan_Torch" xml:space="preserve"><value>ライト</value></data>
 
 	<!-- Create (generic) -->
-	<data name="Create_TypeLabel" xml:space="preserve"><value>種類</value></data>
 	<data name="Create_ValueLabel" xml:space="preserve"><value>値</value></data>
 	<data name="Create_SelectFormatError" xml:space="preserve"><value>フォーマットを選択してください</value></data>
 	<data name="Create_EnterValueError" xml:space="preserve"><value>値を入力してください</value></data>
 	<data name="Create_EncodeError" xml:space="preserve"><value>このバーコードは作成できませんでした。入力内容を見直してください。</value></data>
-	<data name="Create_DefaultTitle" xml:space="preserve"><value>バーコード作成</value></data>
-	<data name="Create_TitleFormat" xml:space="preserve"><value>{0}作成</value></data>
 
 	<!-- Result (generic) -->
-	<data name="Result_DefaultTitle" xml:space="preserve"><value>バーコード結果</value></data>
-	<data name="Result_TitleFormat" xml:space="preserve"><value>{0}結果</value></data>
-	<data name="Result_Preview" xml:space="preserve"><value>プレビュー</value></data>
-	<data name="Result_RotateButton" xml:space="preserve"><value>縦向きに回転</value></data>
-	<data name="Result_RotateBackButton" xml:space="preserve"><value>横向きに戻す</value></data>
-	<data name="Result_RawData" xml:space="preserve"><value>生データ</value></data>
-	<data name="Result_FormatLabelFormat" xml:space="preserve"><value>形式：{0}</value></data>
-	<data name="Result_NameLabel" xml:space="preserve"><value>名前(任意)</value></data>
-	<data name="Result_NamePlaceholder" xml:space="preserve"><value>例: 会社のWi-Fi</value></data>
-	<data name="Result_SaveFolderLabel" xml:space="preserve"><value>保存先フォルダ</value></data>
-	<data name="Result_SaveButton" xml:space="preserve"><value>このバーコードを保存</value></data>
+	<data name="Result_RotateButton" xml:space="preserve"><value>縦に表示</value></data>
+	<data name="Result_RotateBackButton" xml:space="preserve"><value>横に表示</value></data>
+	<data name="Result_NamePlaceholder" xml:space="preserve"><value>名前(任意)</value></data>
 
 	<!-- Gs1Create -->
-	<data name="Gs1Create_Title" xml:space="preserve"><value>GS1-128作成</value></data>
-	<data name="Gs1Create_Description" xml:space="preserve"><value>AIコード(2〜4桁)と値を1つずつ追加してください。どのAIコードでも追加できます。</value></data>
-	<data name="Gs1Create_AddSectionTitle" xml:space="preserve"><value>AI要素を追加</value></data>
 	<data name="Gs1Create_AiCodeLabel" xml:space="preserve"><value>AIコード</value></data>
-	<data name="Gs1Create_AiCodePlaceholder" xml:space="preserve"><value>例：01</value></data>
-	<data name="Gs1Create_ValuePlaceholder" xml:space="preserve"><value>例：14971032310685</value></data>
-	<data name="Gs1Create_AddButton" xml:space="preserve"><value>＋ リストに追加</value></data>
-	<data name="Gs1Create_ElementsListTitle" xml:space="preserve"><value>追加したAI要素</value></data>
-	<data name="Gs1Create_ReferenceTitle" xml:space="preserve"><value>対応AIコード一覧</value></data>
-	<data name="Gs1Create_ReferenceDescription" xml:space="preserve"><value>下記以外のAIコードも作成はできますが、このアプリで読み返したときの内訳表示は保証されません。</value></data>
-	<data name="Gs1Create_NoElementsError" xml:space="preserve"><value>AI要素を1つ以上追加してください</value></data>
+	<data name="Gs1Create_AddButton" xml:space="preserve"><value>追加</value></data>
+	<data name="Gs1Create_NoElementsError" xml:space="preserve"><value>AIコードと値を追加してください</value></data>
 
 	<!-- Gs1Result -->
-	<data name="Gs1Result_Title" xml:space="preserve"><value>GS1-128結果</value></data>
-	<data name="Gs1Result_AiCodeTitle" xml:space="preserve"><value>AIコード</value></data>
-	<data name="Gs1Result_FormatLabel" xml:space="preserve"><value>形式：GS1-128 / Code128</value></data>
-	<data name="Gs1Result_SaveButton" xml:space="preserve"><value>このGS1-128を保存</value></data>
 
 	<!-- Gs1 AI table: names -->
 	<data name="AiName_01" xml:space="preserve"><value>GTIN</value></data>
@@ -266,11 +216,11 @@
 	<data name="AiName_Unknown" xml:space="preserve"><value>不明なAI</value></data>
 
 	<!-- Gs1 AI table: hints -->
-	<data name="AiHint_01" xml:space="preserve"><value>14桁の数字(GTIN)</value></data>
-	<data name="AiHint_TextMax20" xml:space="preserve"><value>20文字以内</value></data>
-	<data name="AiHint_Date" xml:space="preserve"><value>YYMMDD形式の6桁の数字</value></data>
-	<data name="AiHint_30" xml:space="preserve"><value>8桁の数字</value></data>
-	<data name="AiHint_Weight" xml:space="preserve"><value>6桁の数字</value></data>
+	<data name="AiHint_01" xml:space="preserve"><value>14桁</value></data>
+	<data name="AiHint_TextMax20" xml:space="preserve"><value>20文字まで</value></data>
+	<data name="AiHint_Date" xml:space="preserve"><value>YYMMDDの6桁</value></data>
+	<data name="AiHint_30" xml:space="preserve"><value>8桁</value></data>
+	<data name="AiHint_Weight" xml:space="preserve"><value>6桁</value></data>
 
 	<!-- Gs1 AI table: validation -->
 	<data name="AiValidate_EnterValue" xml:space="preserve"><value>値を入力してください</value></data>
@@ -286,35 +236,24 @@
 
 	<!-- BarcodeFormatCatalog: names / placeholders / hints -->
 	<data name="Format_QrCode_Name" xml:space="preserve"><value>QRコード</value></data>
-	<data name="Format_QrCode_Placeholder" xml:space="preserve"><value>例：https://example.com</value></data>
-	<data name="Format_FreeText_Hint" xml:space="preserve"><value>任意の文字列</value></data>
+	<data name="Format_FreeText_Hint" xml:space="preserve"><value>文字、URLなど</value></data>
 	<data name="Format_Code128_Name" xml:space="preserve"><value>Code128</value></data>
-	<data name="Format_AlphaNumPlaceholder" xml:space="preserve"><value>例：ABC123</value></data>
-	<data name="Format_AsciiOnly_Hint" xml:space="preserve"><value>ASCII文字(日本語不可)(長すぎるとスキャンできないことがあります)</value></data>
+	<data name="Format_AsciiOnly_Hint" xml:space="preserve"><value>半角の英数字と記号</value></data>
 	<data name="Format_Code39_Name" xml:space="preserve"><value>Code39</value></data>
-	<data name="Format_Code39_Placeholder" xml:space="preserve"><value>例：ABC-123</value></data>
-	<data name="Format_Code39_Hint" xml:space="preserve"><value>英数字(大文字)と - . スペース $ / + %(長すぎるとスキャンできないことがあります)</value></data>
+	<data name="Format_Code39_Hint" xml:space="preserve"><value>大文字の英数字と - . $ / + % スペース</value></data>
 	<data name="Format_Ean13_Name" xml:space="preserve"><value>EAN-13(JAN)</value></data>
-	<data name="Format_Ean13_Placeholder" xml:space="preserve"><value>例：490123456789</value></data>
-	<data name="Format_Ean13_Hint" xml:space="preserve"><value>12桁の数字(チェックデジットは自動計算)</value></data>
+	<data name="Format_Ean13_Hint" xml:space="preserve"><value>12桁(13桁目は自動)</value></data>
 	<data name="Format_Ean8_Name" xml:space="preserve"><value>EAN-8</value></data>
-	<data name="Format_Ean8_Placeholder" xml:space="preserve"><value>例：4901234</value></data>
-	<data name="Format_Ean8_Hint" xml:space="preserve"><value>7桁の数字(チェックデジットは自動計算)</value></data>
+	<data name="Format_Ean8_Hint" xml:space="preserve"><value>7桁(8桁目は自動)</value></data>
 	<data name="Format_UpcA_Name" xml:space="preserve"><value>UPC-A</value></data>
-	<data name="Format_UpcA_Placeholder" xml:space="preserve"><value>例：03600029145</value></data>
-	<data name="Format_UpcA_Hint" xml:space="preserve"><value>11桁の数字(チェックデジットは自動計算)</value></data>
+	<data name="Format_UpcA_Hint" xml:space="preserve"><value>11桁(12桁目は自動)</value></data>
 	<data name="Format_Itf_Name" xml:space="preserve"><value>ITF</value></data>
-	<data name="Format_Itf_Placeholder" xml:space="preserve"><value>例：12345678</value></data>
-	<data name="Format_Itf_Hint" xml:space="preserve"><value>偶数桁の数字(長すぎるとスキャンできないことがあります)</value></data>
+	<data name="Format_Itf_Hint" xml:space="preserve"><value>偶数桁の数字</value></data>
 	<data name="Format_Codabar_Name" xml:space="preserve"><value>Codabar</value></data>
-	<data name="Format_Codabar_Placeholder" xml:space="preserve"><value>例：A123456A</value></data>
-	<data name="Format_Codabar_Hint" xml:space="preserve"><value>数字と - $ : / . + 、前後にA〜Dのスタート/ストップ文字(省略可)(長すぎるとスキャンできないことがあります)</value></data>
+	<data name="Format_Codabar_Hint" xml:space="preserve"><value>数字と - $ : / . +(両端にA〜Dも可)</value></data>
 	<data name="Format_Code93_Name" xml:space="preserve"><value>Code93</value></data>
 	<data name="Format_DataMatrix_Name" xml:space="preserve"><value>Data Matrix</value></data>
-	<data name="Format_DataMatrix_Placeholder" xml:space="preserve"><value>例：任意のテキスト</value></data>
-	<data name="Format_DataMatrix_Hint" xml:space="preserve"><value>ASCII文字(日本語不可)</value></data>
 	<data name="Format_Pdf417_Name" xml:space="preserve"><value>PDF417</value></data>
-	<data name="Format_Pdf417_Hint" xml:space="preserve"><value>ASCII文字(日本語不可)（長すぎるとスキャンできないことがあります）</value></data>
 	<data name="Format_Aztec_Name" xml:space="preserve"><value>Aztec</value></data>
 	<data name="Format_Gs1128_Name" xml:space="preserve"><value>GS1-128</value></data>
 

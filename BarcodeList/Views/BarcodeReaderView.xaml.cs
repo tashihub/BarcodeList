@@ -81,12 +81,17 @@ public partial class BarcodeReaderView : ContentPage
         focusIndicator.IsVisible = false;
     }
 
-    private void TorchButton_Clicked(object sender, EventArgs e)
+    private void TorchButton_Clicked(object? sender, EventArgs e)
     {
-        cameraBarcodeReaderView.IsTorchOn = !cameraBarcodeReaderView.IsTorchOn;
-        torchButton.BackgroundColor = cameraBarcodeReaderView.IsTorchOn
-            ? Colors.Orange
-            : Color.FromArgb("#66000000");
+        SetTorch(!cameraBarcodeReaderView.IsTorchOn);
+    }
+
+    /// <summary>ライトを切り替える。点灯中はボタンを白黒反転させて示す。</summary>
+    private void SetTorch(bool isOn)
+    {
+        cameraBarcodeReaderView.IsTorchOn = isOn;
+        torchBackground.BackgroundColor = isOn ? Colors.White : Color.FromArgb("#80000000");
+        torchButton.IconColor = isOn ? Colors.Black : Colors.White;
     }
 
     /// <summary>
@@ -107,8 +112,7 @@ public partial class BarcodeReaderView : ContentPage
 
         if (cameraBarcodeReaderView.IsTorchOn)
         {
-            cameraBarcodeReaderView.IsTorchOn = false;
-            torchButton.BackgroundColor = Color.FromArgb("#66000000");
+            SetTorch(false);
         }
     }
 }

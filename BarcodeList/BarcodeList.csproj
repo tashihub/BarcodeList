@@ -64,28 +64,11 @@
 		<MauiIcon Include="Resources\AppIcon\appicon.png" Color="#F5F6FA" />
 
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#F5F6FA" BaseSize="200,200" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#FFFFFF" BaseSize="200,200" />
 
 		<!-- Images -->
-		<MauiImage Include="Resources\Images\*" />
-		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
-
-		<!-- 履歴/フォルダ一覧のアイコンに使うバーコード形式画像。元画像が大きいため128x128にリサイズする -->
-		<MauiImage Update="Resources\Images\aztec.png" Resize="True" BaseSize="128,128" />
-		<MauiImage Update="Resources\Images\codabar.png" Resize="True" BaseSize="128,128" />
-		<MauiImage Update="Resources\Images\code128.png" Resize="True" BaseSize="128,128" />
-		<MauiImage Update="Resources\Images\code39.png" Resize="True" BaseSize="128,128" />
-		<MauiImage Update="Resources\Images\code93.png" Resize="True" BaseSize="128,128" />
-		<MauiImage Update="Resources\Images\datamatrix.png" Resize="True" BaseSize="128,128" />
-		<MauiImage Update="Resources\Images\ean13.png" Resize="True" BaseSize="128,128" />
-		<MauiImage Update="Resources\Images\ean8.png" Resize="True" BaseSize="128,128" />
-		<MauiImage Update="Resources\Images\itf.png" Resize="True" BaseSize="128,128" />
-		<MauiImage Update="Resources\Images\pdf417.png" Resize="True" BaseSize="128,128" />
-		<MauiImage Update="Resources\Images\qrcode.png" Resize="True" BaseSize="128,128" />
-		<MauiImage Update="Resources\Images\upca.png" Resize="True" BaseSize="128,128" />
-		
-		<!-- Custom Fonts -->
-		<MauiFont Include="Resources\Fonts\*" />
+		<!-- 画面で使うのはSVGのタブアイコンのみ。以前のPNG(1枚0.5~1.4MB)はフォルダに残っているが、アプリには含めない -->
+		<MauiImage Include="Resources\Images\*.svg" />
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />

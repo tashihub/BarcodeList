@@ -3,166 +3,91 @@
     x:Class="BarcodeList.Views.Result.BarcodeResultView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.Maui.Controls"
+    xmlns:controls="clr-namespace:BarcodeList.Controls"
     xmlns:strings="clr-namespace:BarcodeList.Resources.Strings;assembly=BarcodeList.Core"
-    Title="{x:Static strings:AppResources.Result_DefaultTitle}"
-    BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#121212}">
+    xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.Maui.Controls"
+    Title="{Binding DisplayName}">
 
     <ScrollView x:Name="pageScrollView">
-        <VerticalStackLayout Padding="20" Spacing="18">
+        <VerticalStackLayout x:Name="pageStack" Padding="16,12,16,24" Spacing="16">
 
-            <Label
-                Text="{Binding DisplayName, StringFormat={x:Static strings:AppResources.Result_TitleFormat}}"
-                FontSize="28"
-                FontAttributes="Bold"
-                TextColor="{AppThemeBinding Light=#222222, Dark=#FFFFFF}" />
-
-            <!-- プレビュー -->
-            <Border Style="{StaticResource CardResultBorderStyle}">
-
-                <Border.Triggers>
-                    <DataTrigger
-                        TargetType="Border"
-                        Binding="{Binding IsFixedLengthFormat}"
-                        Value="True">
-
-                        <Setter Property="Padding" Value="8,22" />
-
-                    </DataTrigger>
-                </Border.Triggers>
-
-                <VerticalStackLayout Spacing="16">
-                    <Label
-                        Text="{x:Static strings:AppResources.Result_Preview}"
-                        FontSize="18"
-                        FontAttributes="Bold"
-                        HorizontalOptions="Center" />
-
-                    <zxing:BarcodeGeneratorView
-                        Value="{Binding BarcodeValue}"
-                        Format="{Binding Format}"
-                        HeightRequest="140"
-                        HorizontalOptions="Fill">
-
-                        <zxing:BarcodeGeneratorView.Triggers>
+            <!-- ダークテーマでも読み取れるよう、バーコードの下地は常に白にする -->
+            <Border BackgroundColor="White" Style="{StaticResource TileStyle}">
+                <VerticalStackLayout>
+                    <!-- zxing:BarcodeGeneratorViewのハンドラーはIsVisibleを端末側のビューへ反映しない
+                         (プロパティマッピングにVisibilityが無い)ため、直接IsVisible=Falseにしても横向きの画像が
+                         残って回転表示と重なってしまう。親のGridごと非表示にして確実に消す -->
+                    <Grid Padding="0,12">
+                        <Grid.Triggers>
                             <DataTrigger
-                                TargetType="zxing:BarcodeGeneratorView"
-                                Binding="{Binding IsMatrixFormat}"
-                                Value="True">
-
-                                <Setter Property="HeightRequest" Value="260" />
-                                <Setter Property="WidthRequest" Value="260" />
-                                <Setter Property="HorizontalOptions" Value="Center" />
-
-                            </DataTrigger>
-
-                            <DataTrigger
-                                TargetType="zxing:BarcodeGeneratorView"
+                                TargetType="Grid"
                                 Binding="{Binding IsRotated}"
                                 Value="True">
 
                                 <Setter Property="IsVisible" Value="False" />
 
                             </DataTrigger>
-                        </zxing:BarcodeGeneratorView.Triggers>
-                    </zxing:BarcodeGeneratorView>
+                        </Grid.Triggers>
+
+                        <zxing:BarcodeGeneratorView
+                            Value="{Binding BarcodeValue}"
+                            Format="{Binding Format}"
+                            HeightRequest="140"
+                            HorizontalOptions="Fill">
+
+                            <zxing:BarcodeGeneratorView.Triggers>
+                                <DataTrigger
+                                    TargetType="zxing:BarcodeGeneratorView"
+                                    Binding="{Binding IsMatrixFormat}"
+                                    Value="True">
+
+                                    <Setter Property="HeightRequest" Value="280" />
+                                    <Setter Property="WidthRequest" Value="280" />
+                                    <Setter Property="HorizontalOptions" Value="Center" />
+
+                                </DataTrigger>
+                            </zxing:BarcodeGeneratorView.Triggers>
+                        </zxing:BarcodeGeneratorView>
+                    </Grid>
 
                     <!-- 回転(縦向き)表示。BarcodeGeneratorViewは回転できないため、回転時のみGraphicsViewで自前描画する -->
                     <GraphicsView
                         x:Name="rotatedGraphicsView"
+                        Margin="0,2"
                         IsVisible="{Binding IsRotated}"
                         HorizontalOptions="Center"
                         BackgroundColor="White" />
-
-                    <Button
-                        Text="{Binding RotateButtonText}"
-                        Command="{Binding ToggleRotationCommand}"
-                        IsVisible="{Binding CanRotate}"
-                        BackgroundColor="Transparent"
-                        TextColor="{StaticResource Primary}" />
                 </VerticalStackLayout>
             </Border>
 
-            <!-- 生データ -->
-            <Border Style="{StaticResource CardResultBorderStyle}">
-                <VerticalStackLayout Spacing="8">
-                    <Label
-                        Text="{x:Static strings:AppResources.Result_RawData}"
-                        FontSize="13"
-                        TextColor="Gray" />
+            <Label
+                x:Name="valueLabel"
+                Text="{Binding BarcodeValue}"
+                FontSize="18"
+                HorizontalTextAlignment="Center"
+                LineBreakMode="CharacterWrap">
 
-                    <Label
-                        Text="{Binding BarcodeValue}"
-                        FontSize="18"
-                        FontAttributes="Bold"
-                        LineBreakMode="CharacterWrap">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsWebUrl}" Value="True">
+                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        <Setter Property="TextDecorations" Value="Underline" />
+                    </DataTrigger>
+                </Label.Triggers>
 
-                        <Label.Triggers>
-                            <DataTrigger
-                                TargetType="Label"
-                                Binding="{Binding IsWebUrl}"
-                                Value="True">
-
-                                <Setter Property="TextColor" Value="Blue" />
-                                <Setter Property="TextDecorations" Value="Underline" />
-
-                            </DataTrigger>
-                        </Label.Triggers>
-
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding OpenWebUrlCommand}" />
-                        </Label.GestureRecognizers>
-
-                    </Label>
-
-                    <Label
-                        Text="{Binding DisplayName, StringFormat={x:Static strings:AppResources.Result_FormatLabelFormat}}"
-                        FontSize="12"
-                        TextColor="Gray" />
-                </VerticalStackLayout>
-            </Border>
-
-            <!-- 名前 -->
-            <Border Style="{StaticResource CardResultBorderStyle}">
-                <VerticalStackLayout Spacing="8">
-                    <Label
-                        Text="{x:Static strings:AppResources.Result_NameLabel}"
-                        FontSize="16"
-                        FontAttributes="Bold" />
-
-                    <Entry
-                        Text="{Binding Name}"
-                        Placeholder="{x:Static strings:AppResources.Result_NamePlaceholder}" />
-                </VerticalStackLayout>
-            </Border>
-
-            <!-- 保存先フォルダ -->
-            <Border Style="{StaticResource CardResultBorderStyle}">
-
-                <VerticalStackLayout Spacing="12">
-                    <Label
-                        Text="{x:Static strings:AppResources.Result_SaveFolderLabel}"
-                        FontSize="16"
-                        FontAttributes="Bold" />
-
-                    <Picker
-                        Title="{x:Static strings:AppResources.Common_SelectFolderPickerTitle}"
-                        ItemsSource="{Binding Folders}"
-                        ItemDisplayBinding="{Binding Name}"
-                        SelectedItem="{Binding SelectedFolder}" />
-
-                    <Button
-                        Text="{x:Static strings:AppResources.Common_AddNewFolderButton}"
-                        Command="{Binding CreateFolderCommand}"
-                        BackgroundColor="Transparent"
-                        TextColor="{StaticResource Primary}" />
-                </VerticalStackLayout>
-            </Border>
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenWebUrlCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
 
             <Button
-                Text="{x:Static strings:AppResources.Result_SaveButton}"
-                Command="{Binding SaveCommand}"
-                Style="{StaticResource SaveButtonStyle}" />
+                x:Name="rotateButton"
+                Text="{Binding RotateButtonText}"
+                Command="{Binding ToggleRotationCommand}"
+                IsVisible="{Binding CanRotate}"
+                HorizontalOptions="Center"
+                Style="{StaticResource TextButtonStyle}" />
+
+            <controls:SaveForm Margin="0,16,0,0" />
 
         </VerticalStackLayout>
     </ScrollView>

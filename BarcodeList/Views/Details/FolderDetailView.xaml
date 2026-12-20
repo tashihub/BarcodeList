@@ -3,125 +3,28 @@
     x:Class="BarcodeList.Views.Details.FolderDetailView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:BarcodeList.Controls"
     xmlns:strings="clr-namespace:BarcodeList.Resources.Strings;assembly=BarcodeList.Core"
-    Title="{x:Static strings:AppResources.FolderDetail_Title}"
-    BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#121212}">
+    Title="{Binding Folder.Name}">
 
-
-    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="18">
-
-        <VerticalStackLayout Spacing="4">
+    <CollectionView
+        Margin="0,8,0,0"
+        ItemsSource="{Binding Barcodes}"
+        SelectionMode="None">
+        <CollectionView.EmptyView>
             <Label
-                Text="{Binding Folder.Name}"
-                FontSize="28"
-                FontAttributes="Bold"
-                TextColor="{AppThemeBinding Light=#222222, Dark=#FFFFFF}" />
+                Text="{x:Static strings:AppResources.FolderDetail_EmptyView}"
+                Style="{StaticResource MetaLabelStyle}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+        </CollectionView.EmptyView>
 
-            <Label
-                Text="{x:Static strings:AppResources.FolderDetail_Description}"
-                FontSize="13"
-                TextColor="Gray" />
-        </VerticalStackLayout>
-
-        <CollectionView
-            Grid.Row="1"
-            ItemsSource="{Binding Barcodes}"
-            SelectionMode="None"
-            EmptyView="{x:Static strings:AppResources.FolderDetail_EmptyView}">
-
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-
-                    <SwipeView>
-
-                        <SwipeView.RightItems>
-                            <SwipeItems Mode="Reveal">
-                                <SwipeItem
-                        Text="{x:Static strings:AppResources.Common_RenameSwipeAction}"
-                        BackgroundColor="{StaticResource Primary}"
-                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RenameBarcodeCommand}"
-                        CommandParameter="{Binding .}" />
-                                <SwipeItem
-                        Text="{x:Static strings:AppResources.Common_Delete}"
-                        BackgroundColor="#E53935"
-                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteBarcodeCommand}"
-                        CommandParameter="{Binding .}" />
-                            </SwipeItems>
-                        </SwipeView.RightItems>
-
-                        <Border
-                Style="{StaticResource CardResultBorderStyle}"
-                Margin="0,0,0,12">
-
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer
-                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenBarcodeCommand}"
-                        CommandParameter="{Binding .}" />
-                            </Border.GestureRecognizers>
-
-                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
-
-                                <Border
-                        WidthRequest="52"
-                        HeightRequest="52"
-                        StrokeThickness="0"
-                        BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#25253A}">
-
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="16" />
-                                    </Border.StrokeShape>
-
-                                    <Image
-                            Source="{Binding BarcodeTypeIconImage}"
-                            WidthRequest="34"
-                            HeightRequest="34"
-                            Aspect="AspectFit"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center" />
-
-                                </Border>
-
-                                <VerticalStackLayout Grid.Column="1" Spacing="5">
-
-                                    <Label
-                            Text="{Binding DisplayTitle}"
-                            FontSize="16"
-                            FontAttributes="Bold" />
-
-                                    <Label
-                            Text="{Binding DisplayTypeName}"
-                            FontSize="12"
-                            TextColor="Gray"
-                            IsVisible="{Binding HasName}" />
-
-                                    <Label
-                            Text="{Binding BarcodeValue}"
-                            FontSize="14"
-                            TextColor="Gray"
-                            LineBreakMode="TailTruncation" />
-
-                                    <Label
-                            Text="{Binding CreatedAtText}"
-                            FontSize="12"
-                            TextColor="Gray" />
-
-                                </VerticalStackLayout>
-
-                                <Label
-                        Grid.Column="2"
-                        Text="›"
-                        FontSize="28"
-                        TextColor="Gray"
-                        VerticalOptions="Center" />
-
-                            </Grid>
-                        </Border>
-
-                    </SwipeView>
-
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-
-    </Grid>
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <controls:BarcodeRow
+                    OpenCommand="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenBarcodeCommand, x:DataType=ContentPage}"
+                    MenuCommand="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ShowMenuCommand, x:DataType=ContentPage}" />
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
 </ContentPage>

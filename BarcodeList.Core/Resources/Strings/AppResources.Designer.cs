@@ -79,7 +79,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 14桁の数字(GTIN).
+        ///   Looks up a localized string similar to 14桁.
         /// </summary>
         internal static string AiHint_01 {
             get {
@@ -88,7 +88,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 8桁の数字.
+        ///   Looks up a localized string similar to 8桁.
         /// </summary>
         internal static string AiHint_30 {
             get {
@@ -97,7 +97,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to YYMMDD形式の6桁の数字.
+        ///   Looks up a localized string similar to YYMMDDの6桁.
         /// </summary>
         internal static string AiHint_Date {
             get {
@@ -106,7 +106,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 20文字以内.
+        ///   Looks up a localized string similar to 20文字まで.
         /// </summary>
         internal static string AiHint_TextMax20 {
             get {
@@ -115,7 +115,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 6桁の数字.
+        ///   Looks up a localized string similar to 6桁.
         /// </summary>
         internal static string AiHint_Weight {
             get {
@@ -304,15 +304,6 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ＋ 新しいフォルダを作成.
-        /// </summary>
-        internal static string Common_AddNewFolderButton {
-            get {
-                return ResourceManager.GetString("Common_AddNewFolderButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to キャンセル.
         /// </summary>
         internal static string Common_Cancel {
@@ -340,7 +331,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to フォルダ名を入力してください.
+        ///   Looks up a localized string similar to フォルダ名.
         /// </summary>
         internal static string Common_FolderCreatePromptMessage {
             get {
@@ -349,16 +340,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to フォルダ作成.
-        /// </summary>
-        internal static string Common_FolderCreatePromptTitle {
-            get {
-                return ResourceManager.GetString("Common_FolderCreatePromptTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 保存するフォルダを選択してください。.
+        ///   Looks up a localized string similar to フォルダを選んでください.
         /// </summary>
         internal static string Common_FolderNotSelectedMessage {
             get {
@@ -367,11 +349,20 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to フォルダ未選択.
+        ///   Looks up a localized string similar to メニュー.
         /// </summary>
-        internal static string Common_FolderNotSelectedTitle {
+        internal static string Common_More {
             get {
-                return ResourceManager.GetString("Common_FolderNotSelectedTitle", resourceCulture);
+                return ResourceManager.GetString("Common_More", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新しいフォルダ.
+        /// </summary>
+        internal static string Common_NewFolder {
+            get {
+                return ResourceManager.GetString("Common_NewFolder", resourceCulture);
             }
         }
         
@@ -385,7 +376,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to バーコードの名前を入力してください(空にすると名前なしになります).
+        ///   Looks up a localized string similar to 空欄にすると名前なし.
         /// </summary>
         internal static string Common_RenamePromptMessage {
             get {
@@ -403,16 +394,16 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 名前を編集.
+        ///   Looks up a localized string similar to 保存.
         /// </summary>
-        internal static string Common_RenameSwipeAction {
+        internal static string Common_Save {
             get {
-                return ResourceManager.GetString("Common_RenameSwipeAction", resourceCulture);
+                return ResourceManager.GetString("Common_Save", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to バーコードの保存に失敗しました。.
+        ///   Looks up a localized string similar to 保存できませんでした.
         /// </summary>
         internal static string Common_SaveFailureMessage {
             get {
@@ -421,16 +412,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 保存失敗.
-        /// </summary>
-        internal static string Common_SaveFailureTitle {
-            get {
-                return ResourceManager.GetString("Common_SaveFailureTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to バーコードをフォルダ「{0}」に保存しました。.
+        ///   Looks up a localized string similar to 「{0}」に保存しました.
         /// </summary>
         internal static string Common_SaveSuccessMessage {
             get {
@@ -439,29 +421,11 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 保存完了.
-        /// </summary>
-        internal static string Common_SaveSuccessTitle {
-            get {
-                return ResourceManager.GetString("Common_SaveSuccessTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to フォルダを選択.
+        ///   Looks up a localized string similar to フォルダ.
         /// </summary>
         internal static string Common_SelectFolderPickerTitle {
             get {
                 return ResourceManager.GetString("Common_SelectFolderPickerTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to バーコード作成.
-        /// </summary>
-        internal static string Create_DefaultTitle {
-            get {
-                return ResourceManager.GetString("Create_DefaultTitle", resourceCulture);
             }
         }
         
@@ -493,24 +457,6 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0}作成.
-        /// </summary>
-        internal static string Create_TitleFormat {
-            get {
-                return ResourceManager.GetString("Create_TitleFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 種類.
-        /// </summary>
-        internal static string Create_TypeLabel {
-            get {
-                return ResourceManager.GetString("Create_TypeLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 値.
         /// </summary>
         internal static string Create_ValueLabel {
@@ -520,38 +466,29 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 作成したいバーコードの種類を選択してください.
+        ///   Looks up a localized string similar to {0}件.
         /// </summary>
-        internal static string CreateMenu_Description {
+        internal static string Folder_CountFormat {
             get {
-                return ResourceManager.GetString("CreateMenu_Description", resourceCulture);
+                return ResourceManager.GetString("Folder_CountFormat", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to GTIN・ロット番号・期限などのAIコード用.
+        ///   Looks up a localized string similar to 中の{0}件も見られなくなります.
         /// </summary>
-        internal static string CreateMenu_Gs1Subtitle {
+        internal static string Folder_DeleteConfirmMessage {
             get {
-                return ResourceManager.GetString("CreateMenu_Gs1Subtitle", resourceCulture);
+                return ResourceManager.GetString("Folder_DeleteConfirmMessage", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to GS1-128.
+        ///   Looks up a localized string similar to 「{0}」を削除しますか？.
         /// </summary>
-        internal static string CreateMenu_Gs1Title {
+        internal static string Folder_DeleteConfirmTitle {
             get {
-                return ResourceManager.GetString("CreateMenu_Gs1Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 保存したバーコードをフォルダ別に表示します.
-        /// </summary>
-        internal static string Folder_Description {
-            get {
-                return ResourceManager.GetString("Folder_Description", resourceCulture);
+                return ResourceManager.GetString("Folder_DeleteConfirmTitle", resourceCulture);
             }
         }
         
@@ -565,24 +502,6 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 新規フォルダ.
-        /// </summary>
-        internal static string Folder_NewFolderToolbar {
-            get {
-                return ResourceManager.GetString("Folder_NewFolderToolbar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 作成・フォルダバーコード一覧.
-        /// </summary>
-        internal static string FolderDetail_Description {
-            get {
-                return ResourceManager.GetString("FolderDetail_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to バーコードがありません.
         /// </summary>
         internal static string FolderDetail_EmptyView {
@@ -592,25 +511,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to フォルダ詳細.
-        /// </summary>
-        internal static string FolderDetail_Title {
-            get {
-                return ResourceManager.GetString("FolderDetail_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 例：ABC123.
-        /// </summary>
-        internal static string Format_AlphaNumPlaceholder {
-            get {
-                return ResourceManager.GetString("Format_AlphaNumPlaceholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to ASCII文字(日本語不可)(長すぎるとスキャンできないことがあります).
+        ///   Looks up a localized string similar to 半角の英数字と記号.
         /// </summary>
         internal static string Format_AsciiOnly_Hint {
             get {
@@ -628,7 +529,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 数字と - $ : / . + 、前後にA〜Dのスタート/ストップ文字(省略可)(長すぎるとスキャンできないことがあります).
+        ///   Looks up a localized string similar to 数字と - $ : / . +(両端にA〜Dも可).
         /// </summary>
         internal static string Format_Codabar_Hint {
             get {
@@ -646,15 +547,6 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 例：A123456A.
-        /// </summary>
-        internal static string Format_Codabar_Placeholder {
-            get {
-                return ResourceManager.GetString("Format_Codabar_Placeholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Code128.
         /// </summary>
         internal static string Format_Code128_Name {
@@ -664,7 +556,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 英数字(大文字)と - . スペース $ / + %(長すぎるとスキャンできないことがあります).
+        ///   Looks up a localized string similar to 大文字の英数字と - . $ / + % スペース.
         /// </summary>
         internal static string Format_Code39_Hint {
             get {
@@ -682,29 +574,11 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 例：ABC-123.
-        /// </summary>
-        internal static string Format_Code39_Placeholder {
-            get {
-                return ResourceManager.GetString("Format_Code39_Placeholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Code93.
         /// </summary>
         internal static string Format_Code93_Name {
             get {
                 return ResourceManager.GetString("Format_Code93_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to ASCII文字(日本語不可).
-        /// </summary>
-        internal static string Format_DataMatrix_Hint {
-            get {
-                return ResourceManager.GetString("Format_DataMatrix_Hint", resourceCulture);
             }
         }
         
@@ -718,16 +592,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 例：任意のテキスト.
-        /// </summary>
-        internal static string Format_DataMatrix_Placeholder {
-            get {
-                return ResourceManager.GetString("Format_DataMatrix_Placeholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 12桁の数字(チェックデジットは自動計算).
+        ///   Looks up a localized string similar to 12桁(13桁目は自動).
         /// </summary>
         internal static string Format_Ean13_Hint {
             get {
@@ -745,16 +610,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 例：490123456789.
-        /// </summary>
-        internal static string Format_Ean13_Placeholder {
-            get {
-                return ResourceManager.GetString("Format_Ean13_Placeholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 7桁の数字(チェックデジットは自動計算).
+        ///   Looks up a localized string similar to 7桁(8桁目は自動).
         /// </summary>
         internal static string Format_Ean8_Hint {
             get {
@@ -772,16 +628,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 例：4901234.
-        /// </summary>
-        internal static string Format_Ean8_Placeholder {
-            get {
-                return ResourceManager.GetString("Format_Ean8_Placeholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 任意の文字列.
+        ///   Looks up a localized string similar to 文字、URLなど.
         /// </summary>
         internal static string Format_FreeText_Hint {
             get {
@@ -799,7 +646,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 偶数桁の数字(長すぎるとスキャンできないことがあります).
+        ///   Looks up a localized string similar to 偶数桁の数字.
         /// </summary>
         internal static string Format_Itf_Hint {
             get {
@@ -813,24 +660,6 @@ namespace BarcodeList.Resources.Strings {
         internal static string Format_Itf_Name {
             get {
                 return ResourceManager.GetString("Format_Itf_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 例：12345678.
-        /// </summary>
-        internal static string Format_Itf_Placeholder {
-            get {
-                return ResourceManager.GetString("Format_Itf_Placeholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to ASCII文字(日本語不可)（長すぎるとスキャンできないことがあります）.
-        /// </summary>
-        internal static string Format_Pdf417_Hint {
-            get {
-                return ResourceManager.GetString("Format_Pdf417_Hint", resourceCulture);
             }
         }
         
@@ -853,16 +682,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 例：https://example.com.
-        /// </summary>
-        internal static string Format_QrCode_Placeholder {
-            get {
-                return ResourceManager.GetString("Format_QrCode_Placeholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 11桁の数字(チェックデジットは自動計算).
+        ///   Looks up a localized string similar to 11桁(12桁目は自動).
         /// </summary>
         internal static string Format_UpcA_Hint {
             get {
@@ -876,15 +696,6 @@ namespace BarcodeList.Resources.Strings {
         internal static string Format_UpcA_Name {
             get {
                 return ResourceManager.GetString("Format_UpcA_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 例：03600029145.
-        /// </summary>
-        internal static string Format_UpcA_Placeholder {
-            get {
-                return ResourceManager.GetString("Format_UpcA_Placeholder", resourceCulture);
             }
         }
         
@@ -961,20 +772,11 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ＋ リストに追加.
+        ///   Looks up a localized string similar to 追加.
         /// </summary>
         internal static string Gs1Create_AddButton {
             get {
                 return ResourceManager.GetString("Gs1Create_AddButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to AI要素を追加.
-        /// </summary>
-        internal static string Gs1Create_AddSectionTitle {
-            get {
-                return ResourceManager.GetString("Gs1Create_AddSectionTitle", resourceCulture);
             }
         }
         
@@ -988,34 +790,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 例：01.
-        /// </summary>
-        internal static string Gs1Create_AiCodePlaceholder {
-            get {
-                return ResourceManager.GetString("Gs1Create_AiCodePlaceholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to AIコード(2〜4桁)と値を1つずつ追加してください。どのAIコードでも追加できます。.
-        /// </summary>
-        internal static string Gs1Create_Description {
-            get {
-                return ResourceManager.GetString("Gs1Create_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 追加したAI要素.
-        /// </summary>
-        internal static string Gs1Create_ElementsListTitle {
-            get {
-                return ResourceManager.GetString("Gs1Create_ElementsListTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to AI要素を1つ以上追加してください.
+        ///   Looks up a localized string similar to AIコードと値を追加してください.
         /// </summary>
         internal static string Gs1Create_NoElementsError {
             get {
@@ -1024,79 +799,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 下記以外のAIコードも作成はできますが、このアプリで読み返したときの内訳表示は保証されません。.
-        /// </summary>
-        internal static string Gs1Create_ReferenceDescription {
-            get {
-                return ResourceManager.GetString("Gs1Create_ReferenceDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 対応AIコード一覧.
-        /// </summary>
-        internal static string Gs1Create_ReferenceTitle {
-            get {
-                return ResourceManager.GetString("Gs1Create_ReferenceTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to GS1-128作成.
-        /// </summary>
-        internal static string Gs1Create_Title {
-            get {
-                return ResourceManager.GetString("Gs1Create_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 例：14971032310685.
-        /// </summary>
-        internal static string Gs1Create_ValuePlaceholder {
-            get {
-                return ResourceManager.GetString("Gs1Create_ValuePlaceholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to AIコード.
-        /// </summary>
-        internal static string Gs1Result_AiCodeTitle {
-            get {
-                return ResourceManager.GetString("Gs1Result_AiCodeTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 形式：GS1-128 / Code128.
-        /// </summary>
-        internal static string Gs1Result_FormatLabel {
-            get {
-                return ResourceManager.GetString("Gs1Result_FormatLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to このGS1-128を保存.
-        /// </summary>
-        internal static string Gs1Result_SaveButton {
-            get {
-                return ResourceManager.GetString("Gs1Result_SaveButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to GS1-128結果.
-        /// </summary>
-        internal static string Gs1Result_Title {
-            get {
-                return ResourceManager.GetString("Gs1Result_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 履歴をすべて削除します。よろしいですか?(フォルダに保存したバーコードは削除されません).
+        ///   Looks up a localized string similar to フォルダに保存したものは残ります.
         /// </summary>
         internal static string History_DeleteAllConfirmMessage {
             get {
@@ -1105,7 +808,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 履歴を全削除.
+        ///   Looks up a localized string similar to 履歴をすべて削除しますか？.
         /// </summary>
         internal static string History_DeleteAllConfirmTitle {
             get {
@@ -1119,15 +822,6 @@ namespace BarcodeList.Resources.Strings {
         internal static string History_DeleteAllToolbar {
             get {
                 return ResourceManager.GetString("History_DeleteAllToolbar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 作成・スキャンしたバーコード一覧.
-        /// </summary>
-        internal static string History_Description {
-            get {
-                return ResourceManager.GetString("History_Description", resourceCulture);
             }
         }
         
@@ -1159,34 +853,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to バーコード結果.
-        /// </summary>
-        internal static string Result_DefaultTitle {
-            get {
-                return ResourceManager.GetString("Result_DefaultTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 形式：{0}.
-        /// </summary>
-        internal static string Result_FormatLabelFormat {
-            get {
-                return ResourceManager.GetString("Result_FormatLabelFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 名前(任意).
-        /// </summary>
-        internal static string Result_NameLabel {
-            get {
-                return ResourceManager.GetString("Result_NameLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 例: 会社のWi-Fi.
         /// </summary>
         internal static string Result_NamePlaceholder {
             get {
@@ -1195,25 +862,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to プレビュー.
-        /// </summary>
-        internal static string Result_Preview {
-            get {
-                return ResourceManager.GetString("Result_Preview", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to 生データ.
-        /// </summary>
-        internal static string Result_RawData {
-            get {
-                return ResourceManager.GetString("Result_RawData", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 横向きに戻す.
+        ///   Looks up a localized string similar to 横に表示.
         /// </summary>
         internal static string Result_RotateBackButton {
             get {
@@ -1222,7 +871,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 縦向きに回転.
+        ///   Looks up a localized string similar to 縦に表示.
         /// </summary>
         internal static string Result_RotateButton {
             get {
@@ -1231,52 +880,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to このバーコードを保存.
-        /// </summary>
-        internal static string Result_SaveButton {
-            get {
-                return ResourceManager.GetString("Result_SaveButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 保存先フォルダ.
-        /// </summary>
-        internal static string Result_SaveFolderLabel {
-            get {
-                return ResourceManager.GetString("Result_SaveFolderLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0}結果.
-        /// </summary>
-        internal static string Result_TitleFormat {
-            get {
-                return ResourceManager.GetString("Result_TitleFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to AIコード解析.
-        /// </summary>
-        internal static string Scan_AiAnalysisTitle {
-            get {
-                return ResourceManager.GetString("Scan_AiAnalysisTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to バーコード種別.
-        /// </summary>
-        internal static string Scan_BarcodeTypeLabel {
-            get {
-                return ResourceManager.GetString("Scan_BarcodeTypeLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 簡易解析:正確な解析ではない場合があります。.
+        ///   Looks up a localized string similar to 内訳は推定です.
         /// </summary>
         internal static string Scan_Gs1ReliabilityText {
             get {
@@ -1285,119 +889,20 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to バーコードスキャン.
+        ///   Looks up a localized string similar to ライト.
         /// </summary>
-        internal static string Scan_HeaderTitle {
+        internal static string Scan_Torch {
             get {
-                return ResourceManager.GetString("Scan_HeaderTitle", resourceCulture);
+                return ResourceManager.GetString("Scan_Torch", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to GS1バーコード.
-        /// </summary>
-        internal static string Scan_KindGs1 {
-            get {
-                return ResourceManager.GetString("Scan_KindGs1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 通常バーコード.
-        /// </summary>
-        internal static string Scan_KindNormal {
-            get {
-                return ResourceManager.GetString("Scan_KindNormal", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 生データ.
-        /// </summary>
-        internal static string Scan_RawDataLabel {
-            get {
-                return ResourceManager.GetString("Scan_RawDataLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to スキャン結果.
-        /// </summary>
-        internal static string Scan_ResultTitle {
-            get {
-                return ResourceManager.GetString("Scan_ResultTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to このスキャン結果を保存.
-        /// </summary>
-        internal static string Scan_SaveButton {
-            get {
-                return ResourceManager.GetString("Scan_SaveButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 広告は削除されています。ご購入ありがとうございます。.
+        ///   Looks up a localized string similar to 広告は削除済み.
         /// </summary>
         internal static string Settings_AdsRemovedStatus {
             get {
                 return ResourceManager.GetString("Settings_AdsRemovedStatus", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to アプリ情報.
-        /// </summary>
-        internal static string Settings_AppInfoTitle {
-            get {
-                return ResourceManager.GetString("Settings_AppInfoTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to バージョン {0}.
-        /// </summary>
-        internal static string Settings_AppVersionFormat {
-            get {
-                return ResourceManager.GetString("Settings_AppVersionFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to この機能は現在準備中です。今しばらくお待ちください。.
-        /// </summary>
-        internal static string Settings_ComingSoonMessage {
-            get {
-                return ResourceManager.GetString("Settings_ComingSoonMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 準備中.
-        /// </summary>
-        internal static string Settings_ComingSoonTitle {
-            get {
-                return ResourceManager.GetString("Settings_ComingSoonTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to アプリの設定を管理します.
-        /// </summary>
-        internal static string Settings_Description {
-            get {
-                return ResourceManager.GetString("Settings_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 表示言語を選択します。変更はアプリを再起動すると反映されます。.
-        /// </summary>
-        internal static string Settings_LanguageDescription {
-            get {
-                return ResourceManager.GetString("Settings_LanguageDescription", resourceCulture);
             }
         }
         
@@ -1420,7 +925,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 表示言語の変更はアプリを再起動すると反映されます。.
+        ///   Looks up a localized string similar to アプリを再起動すると切り替わります.
         /// </summary>
         internal static string Settings_LanguageRestartMessage {
             get {
@@ -1429,16 +934,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 再起動が必要です.
-        /// </summary>
-        internal static string Settings_LanguageRestartTitle {
-            get {
-                return ResourceManager.GetString("Settings_LanguageRestartTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 端末の設定に従う.
+        ///   Looks up a localized string similar to 端末の設定.
         /// </summary>
         internal static string Settings_LanguageSystemDefault {
             get {
@@ -1465,7 +961,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 購入処理に失敗しました。時間をおいて再度お試しください。.
+        ///   Looks up a localized string similar to 処理できませんでした。時間をおいてもう一度お試しください.
         /// </summary>
         internal static string Settings_PurchaseFailedMessage {
             get {
@@ -1474,16 +970,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 購入失敗.
-        /// </summary>
-        internal static string Settings_PurchaseFailedTitle {
-            get {
-                return ResourceManager.GetString("Settings_PurchaseFailedTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to この環境では課金機能を利用できません。.
+        ///   Looks up a localized string similar to この端末では購入できません.
         /// </summary>
         internal static string Settings_PurchaseNotSupportedMessage {
             get {
@@ -1492,7 +979,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 広告を削除しました。ご購入ありがとうございます。.
+        ///   Looks up a localized string similar to 広告を削除しました。ご購入ありがとうございます.
         /// </summary>
         internal static string Settings_PurchaseSuccessMessage {
             get {
@@ -1501,16 +988,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 購入完了.
-        /// </summary>
-        internal static string Settings_PurchaseSuccessTitle {
-            get {
-                return ResourceManager.GetString("Settings_PurchaseSuccessTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 広告を削除する.
+        ///   Looks up a localized string similar to 広告を削除.
         /// </summary>
         internal static string Settings_RemoveAdsButton {
             get {
@@ -1519,38 +997,11 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 購入すると広告が表示されなくなります.
-        /// </summary>
-        internal static string Settings_RemoveAdsDescription {
-            get {
-                return ResourceManager.GetString("Settings_RemoveAdsDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 広告を削除.
-        /// </summary>
-        internal static string Settings_RemoveAdsTitle {
-            get {
-                return ResourceManager.GetString("Settings_RemoveAdsTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 復元できる購入情報が見つかりませんでした。.
+        ///   Looks up a localized string similar to 復元できる購入がありません.
         /// </summary>
         internal static string Settings_RestoreNothingMessage {
             get {
                 return ResourceManager.GetString("Settings_RestoreNothingMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 購入情報なし.
-        /// </summary>
-        internal static string Settings_RestoreNothingTitle {
-            get {
-                return ResourceManager.GetString("Settings_RestoreNothingTitle", resourceCulture);
             }
         }
         
@@ -1564,7 +1015,7 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 購入情報を復元しました。.
+        ///   Looks up a localized string similar to 購入を復元しました.
         /// </summary>
         internal static string Settings_RestoreSuccessMessage {
             get {
@@ -1573,11 +1024,11 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 復元完了.
+        ///   Looks up a localized string similar to バージョン.
         /// </summary>
-        internal static string Settings_RestoreSuccessTitle {
+        internal static string Settings_Version {
             get {
-                return ResourceManager.GetString("Settings_RestoreSuccessTitle", resourceCulture);
+                return ResourceManager.GetString("Settings_Version", resourceCulture);
             }
         }
         

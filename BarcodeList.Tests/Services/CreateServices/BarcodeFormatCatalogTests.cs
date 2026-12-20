@@ -49,6 +49,24 @@ public class BarcodeFormatCatalogTests
     }
 
     [Fact]
+    public void Placeholder_IsValidInput_ForEveryCatalogFormat()
+    {
+        // 入力例は作成メニューの図柄(SampleValue)にも使うため、そのまま入力して作成できる値でなければならない
+        foreach (var definition in BarcodeFormatCatalog.All)
+        {
+            Assert.Equal("", definition.Validate(definition.Normalize(definition.Placeholder)));
+        }
+    }
+
+    [Fact]
+    public void SampleValue_IncludesCheckDigit_ForFixedLengthFormats()
+    {
+        Assert.Equal("4901234567894", BarcodeFormatCatalog.Find(BarcodeFormat.Ean13)!.SampleValue);
+        Assert.Equal(8, BarcodeFormatCatalog.Find(BarcodeFormat.Ean8)!.SampleValue.Length);
+        Assert.Equal(12, BarcodeFormatCatalog.Find(BarcodeFormat.UpcA)!.SampleValue.Length);
+    }
+
+    [Fact]
     public void QrCode_Validate_AlwaysSucceeds()
     {
         var qrCode = BarcodeFormatCatalog.Find(BarcodeFormat.QrCode)!;

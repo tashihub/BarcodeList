@@ -17,6 +17,10 @@ public partial class Gs1128ResultViewModel : ObservableObject, IQueryAttributabl
     [ObservableProperty]
     private ObservableCollection<Gs1Element> elements = new();
 
+    /// <summary>内訳(Elements)だけでは元の値を表しきれず、元の値も見せる必要があるか。</summary>
+    [ObservableProperty]
+    private bool showRawValue;
+
     [ObservableProperty]
     private BarcodeFolder? selectedFolder;
 
@@ -61,6 +65,7 @@ public partial class Gs1128ResultViewModel : ObservableObject, IQueryAttributabl
             Gs1Value = value?.ToString() ?? "";
             var parsed = Gs1Parser.ParseRaw(Gs1Value);
             Elements = new ObservableCollection<Gs1Element>(parsed.Elements);
+            ShowRawValue = !parsed.CoversRawValue;
         }
     }
 
@@ -103,14 +108,14 @@ public partial class Gs1128ResultViewModel : ObservableObject, IQueryAttributabl
     {
         if (SelectedFolder == null)
         {
-            await Shell.Current.DisplayAlertAsync(AppResources.Common_FolderNotSelectedTitle, AppResources.Common_FolderNotSelectedMessage, AppResources.Common_OK);
+            await Shell.Current.DisplayAlertAsync("", AppResources.Common_FolderNotSelectedMessage, AppResources.Common_OK);
             return;
         }
 
         bool success = await _folderService.SaveToFolderAsync(Gs1Value, BarcodeFormat.Code128, SelectedFolder, isGs1: true, name: Name);
         if (success)
         {
-            await Shell.Current.DisplayAlertAsync(AppResources.Common_SaveSuccessTitle, string.Format(AppResources.Common_SaveSuccessMessage, SelectedFolder.Name), AppResources.Common_OK);
+            await Shell.Current.DisplayAlertAsync("", string.Format(AppResources.Common_SaveSuccessMessage, SelectedFolder.Name), AppResources.Common_OK);
 
             // バーコードを3回保存するごとに1回、インタースティシャル広告を表示する
             if (_adFrequencyService.ShouldShowAd("barcode_saved", every: 3))
@@ -120,7 +125,7 @@ public partial class Gs1128ResultViewModel : ObservableObject, IQueryAttributabl
         }
         else
         {
-            await Shell.Current.DisplayAlertAsync(AppResources.Common_SaveFailureTitle, AppResources.Common_SaveFailureMessage, AppResources.Common_OK);
+            await Shell.Current.DisplayAlertAsync("", AppResources.Common_SaveFailureMessage, AppResources.Common_OK);
             AppLogger.LogWarning("Gs1128ResultViewModel.Save: SaveToFolderAsync returned false");
         }
     }

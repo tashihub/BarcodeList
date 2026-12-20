@@ -14,7 +14,7 @@ public partial class SettingsViewModel : ObservableObject
 
     private readonly PurchaseService _purchaseService;
 
-    public string AppVersionText => string.Format(AppResources.Settings_AppVersionFormat, AppInfo.Current.VersionString);
+    public string AppVersionText => AppInfo.Current.VersionString;
 
     [ObservableProperty]
     private bool isAdsRemoved;
@@ -49,7 +49,7 @@ public partial class SettingsViewModel : ObservableObject
 
         Preferences.Default.Set(LanguagePreferenceKey, code);
         _ = Shell.Current.DisplayAlertAsync(
-            AppResources.Settings_LanguageRestartTitle,
+            "",
             AppResources.Settings_LanguageRestartMessage,
             AppResources.Common_OK);
     }
@@ -62,15 +62,15 @@ public partial class SettingsViewModel : ObservableObject
         switch (result)
         {
             case PurchaseResult.Success:
-                await Shell.Current.DisplayAlertAsync(AppResources.Settings_PurchaseSuccessTitle, AppResources.Settings_PurchaseSuccessMessage, AppResources.Common_OK);
+                await Shell.Current.DisplayAlertAsync("", AppResources.Settings_PurchaseSuccessMessage, AppResources.Common_OK);
                 break;
             case PurchaseResult.Cancelled:
                 break;
             case PurchaseResult.NotSupported:
-                await Shell.Current.DisplayAlertAsync(AppResources.Settings_ComingSoonTitle, AppResources.Settings_PurchaseNotSupportedMessage, AppResources.Common_OK);
+                await Shell.Current.DisplayAlertAsync("", AppResources.Settings_PurchaseNotSupportedMessage, AppResources.Common_OK);
                 break;
             default:
-                await Shell.Current.DisplayAlertAsync(AppResources.Settings_PurchaseFailedTitle, AppResources.Settings_PurchaseFailedMessage, AppResources.Common_OK);
+                await Shell.Current.DisplayAlertAsync("", AppResources.Settings_PurchaseFailedMessage, AppResources.Common_OK);
                 break;
         }
     }
@@ -83,16 +83,16 @@ public partial class SettingsViewModel : ObservableObject
         switch (result)
         {
             case PurchaseResult.Success:
-                await Shell.Current.DisplayAlertAsync(AppResources.Settings_RestoreSuccessTitle, AppResources.Settings_RestoreSuccessMessage, AppResources.Common_OK);
+                await Shell.Current.DisplayAlertAsync("", AppResources.Settings_RestoreSuccessMessage, AppResources.Common_OK);
                 break;
             case PurchaseResult.NothingToRestore:
-                await Shell.Current.DisplayAlertAsync(AppResources.Settings_RestoreNothingTitle, AppResources.Settings_RestoreNothingMessage, AppResources.Common_OK);
+                await Shell.Current.DisplayAlertAsync("", AppResources.Settings_RestoreNothingMessage, AppResources.Common_OK);
                 break;
             case PurchaseResult.NotSupported:
-                await Shell.Current.DisplayAlertAsync(AppResources.Settings_ComingSoonTitle, AppResources.Settings_PurchaseNotSupportedMessage, AppResources.Common_OK);
+                await Shell.Current.DisplayAlertAsync("", AppResources.Settings_PurchaseNotSupportedMessage, AppResources.Common_OK);
                 break;
             default:
-                await Shell.Current.DisplayAlertAsync(AppResources.Settings_PurchaseFailedTitle, AppResources.Settings_PurchaseFailedMessage, AppResources.Common_OK);
+                await Shell.Current.DisplayAlertAsync("", AppResources.Settings_PurchaseFailedMessage, AppResources.Common_OK);
                 break;
         }
     }

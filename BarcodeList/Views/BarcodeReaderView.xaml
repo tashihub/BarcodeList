@@ -1,58 +1,58 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
-             xmlns:strings="clr-namespace:BarcodeList.Resources.Strings;assembly=BarcodeList.Core"
-             x:Class="BarcodeList.Views.BarcodeReaderView">
+<ContentPage
+    x:Class="BarcodeList.Views.BarcodeReaderView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:BarcodeList.Controls"
+    xmlns:strings="clr-namespace:BarcodeList.Resources.Strings;assembly=BarcodeList.Core"
+    xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+    Shell.NavBarIsVisible="False">
 
-    <Grid RowDefinitions="Auto,0.5*">
-        <Label
-            Grid.Row="0"
-            Text="{x:Static strings:AppResources.Scan_HeaderTitle}"
-            FontSize="20"
-            TextColor="White"/>
+    <Grid>
+        <zxing:CameraBarcodeReaderView
+            x:Name="cameraBarcodeReaderView"
+            IsDetecting="True"
+            BarcodesDetected="BarcodesDetected">
+            <zxing:CameraBarcodeReaderView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="CameraView_Tapped" />
+            </zxing:CameraBarcodeReaderView.GestureRecognizers>
+        </zxing:CameraBarcodeReaderView>
 
-        <Grid Grid.Row="1">
-            <zxing:CameraBarcodeReaderView
-                        x:Name="cameraBarcodeReaderView"
-                        IsDetecting="True"
-                        BarcodesDetected="BarcodesDetected">
-                <zxing:CameraBarcodeReaderView.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="CameraView_Tapped" />
-                </zxing:CameraBarcodeReaderView.GestureRecognizers>
-            </zxing:CameraBarcodeReaderView>
+        <Border
+            x:Name="torchBackground"
+            Margin="0,0,20,20"
+            HorizontalOptions="End"
+            VerticalOptions="End"
+            StrokeThickness="0"
+            BackgroundColor="#80000000">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="28" />
+            </Border.StrokeShape>
 
-            <Button
+            <controls:IconButton
                 x:Name="torchButton"
-                Text="&#x1F526;"
-                FontSize="22"
-                WidthRequest="48"
-                HeightRequest="48"
-                CornerRadius="24"
-                Padding="0"
-                BackgroundColor="#66000000"
-                TextColor="White"
-                HorizontalOptions="End"
-                VerticalOptions="End"
-                Margin="0,0,16,16"
+                WidthRequest="56"
+                HeightRequest="56"
+                Icon="{x:Static controls:Icons.Torch}"
+                IconColor="White"
+                Description="{x:Static strings:AppResources.Scan_Torch}"
                 Clicked="TorchButton_Clicked" />
+        </Border>
 
-            <Border
-                x:Name="focusIndicator"
-                WidthRequest="110"
-                HeightRequest="60"
-                Stroke="Yellow"
-                StrokeThickness="2"
-                BackgroundColor="Transparent"
-                InputTransparent="True"
-                IsVisible="False"
-                HorizontalOptions="Start"
-                VerticalOptions="Start">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="8" />
-                </Border.StrokeShape>
-            </Border>
-        </Grid>
-
+        <Border
+            x:Name="focusIndicator"
+            WidthRequest="110"
+            HeightRequest="60"
+            Stroke="White"
+            StrokeThickness="2"
+            BackgroundColor="Transparent"
+            InputTransparent="True"
+            IsVisible="False"
+            HorizontalOptions="Start"
+            VerticalOptions="Start">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8" />
+            </Border.StrokeShape>
+        </Border>
     </Grid>
 </ContentPage>

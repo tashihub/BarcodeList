@@ -67,7 +67,8 @@ public partial class BarcodeResultView : ContentPage
             _rotatedDrawable.Matrix = matrix;
 
             rotatedGraphicsView.WidthRequest = BarcodeLayout.BarcodeThickness;
-            rotatedGraphicsView.HeightRequest = BarcodeLayout.RotatedLength(matrix.Width, GetViewportHeight());
+            rotatedGraphicsView.HeightRequest = BarcodeLayout.RotatedLength(
+                GetViewportHeight(), GetReservedHeight(), matrix.Width, DeviceDisplay.Current.MainDisplayInfo.Density);
             rotatedGraphicsView.Invalidate();
             return true;
         }
@@ -78,6 +79,12 @@ public partial class BarcodeResultView : ContentPage
             return false;
         }
     }
+
+    /// <summary>
+    /// 回転表示のとき、バーコードの下の値と回転ボタンまで画面内に見せるために空けておく高さ。
+    /// </summary>
+    private double GetReservedHeight()
+        => 2 * pageStack.Padding.Top + 2 * 3 /* 枠線とその内側の余白 */ + pageStack.Spacing + valueLabel.Height + pageStack.Spacing + Math.Max(rotateButton.Height, rotateButton.MinimumHeightRequest);
 
     /// <summary>
     /// 画面の表示領域の高さ。レイアウト前でまだ高さが決まっていない場合は画面全体の高さで代用する。

@@ -1,4 +1,5 @@
 ﻿using BarcodeList.Models;
+using BarcodeList.Resources.Strings;
 using BarcodeList.Services;
 using BarcodeList.Views.Details;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -36,6 +37,16 @@ namespace BarcodeList.ViewModels
         [RelayCommand]
         private async Task DeleteFolder(BarcodeFolder folder)
         {
+            // フォルダを消すと中のバーコードを開く手段も無くなるため、空でなければ件数も示す
+            var confirmed = await Shell.Current.DisplayAlertAsync(
+                string.Format(AppResources.Folder_DeleteConfirmTitle, folder.Name),
+                folder.Count > 0 ? string.Format(AppResources.Folder_DeleteConfirmMessage, folder.Count) : "",
+                AppResources.Common_Delete,
+                AppResources.Common_Cancel);
+
+            if (!confirmed)
+                return;
+
             var result = await _databaseService.DeleteFolderAsync(folder);
             if(result > 0)
             {
@@ -54,6 +65,12 @@ namespace BarcodeList.ViewModels
         internal async Task InitializeAsync()
         {
             var folders = await _databaseService.GetFoldersAsync();
+            foreach (var folder in folders)
+            {
+                var barcodes = await _databaseService.GetBarcodesAsync(folder.Id);
+                folder.Count = barcodes.Count;
+            }
+
             Folders = new ObservableCollection<BarcodeFolder>(folders);
         }
     }

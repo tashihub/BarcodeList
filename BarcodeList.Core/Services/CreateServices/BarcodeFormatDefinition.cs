@@ -16,5 +16,18 @@ namespace BarcodeList.Services.CreateServices
         int MaxLength,
         Func<string, string> Normalize,
         Func<string, string> Validate,
-        Func<string, string>? AppendCheckDigit = null);
+        Func<string, string>? AppendCheckDigit = null)
+    {
+        /// <summary>
+        /// 入力例(Placeholder)をそのまま作成した場合のバーコードの値。作成メニューで形式の見た目を示す図柄に使う。
+        /// </summary>
+        public string SampleValue
+        {
+            get
+            {
+                var normalized = Normalize(Placeholder);
+                return AppendCheckDigit?.Invoke(normalized) ?? normalized;
+            }
+        }
+    }
 }

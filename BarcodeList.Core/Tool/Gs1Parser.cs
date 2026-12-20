@@ -21,6 +21,19 @@ namespace BarcodeList.Tool
         public bool IsReliable { get; set; }
         public string RawValue { get; set; } = "";
         public List<Gs1Element> Elements { get; set; } = new();
+
+        /// <summary>
+        /// 内訳(Elements)を並べれば元の値がすべて分かるか。未知のAIコードなどで途中までしか分けられなかった場合はfalse。
+        /// </summary>
+        public bool CoversRawValue
+        {
+            get
+            {
+                var parsed = string.Concat(Elements.Select(e => e.Ai + e.Value));
+                var raw = new string(RawValue.Trim().Where(c => c is not ('(' or ')' or (char)29)).ToArray());
+                return parsed == raw;
+            }
+        }
     }
 
     public static class Gs1Parser

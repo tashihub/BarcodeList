@@ -3,98 +3,84 @@
     x:Class="BarcodeList.Views.FolderView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:controls="clr-namespace:BarcodeList.Controls"
     xmlns:strings="clr-namespace:BarcodeList.Resources.Strings;assembly=BarcodeList.Core"
-    Padding="20"
-    BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#121212}">
+    xmlns:models="clr-namespace:BarcodeList.Models"
+    Shell.NavBarIsVisible="False">
 
-    <ContentPage.ToolbarItems>
-        <ToolbarItem Text="{x:Static strings:AppResources.Folder_NewFolderToolbar}" IconImageSource="folder_add2.png" Command="{Binding CreateFolderCommand}" />
-    </ContentPage.ToolbarItems>
-
-    <CollectionView
-        ItemsSource="{Binding Folders}"
-        SelectionMode="None"
-        EmptyView="{x:Static strings:AppResources.Folder_EmptyView}">
-
-        <CollectionView.ItemsLayout>
-            <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
-        </CollectionView.ItemsLayout>
-
-        <CollectionView.Header>
-            <Label
-                Text="{x:Static strings:AppResources.Folder_Description}"
-                FontAttributes="Bold"
-                FontSize="Medium"
-                TextColor="Gray"
-                Margin="0,0,0,18" />
-        </CollectionView.Header>
-
-        <CollectionView.ItemTemplate>
-            <DataTemplate>
-
-                <SwipeView>
-                    <SwipeView.RightItems>
-                        <SwipeItems Mode="Reveal">
-                            <SwipeItem
-                    Text="{x:Static strings:AppResources.Common_Delete}"
-                    BackgroundColor="#E53935"
-                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteFolderCommand}"
-                    CommandParameter="{Binding .}" />
-                        </SwipeItems>
-                    </SwipeView.RightItems>
-
-                    <Border
-            Style="{StaticResource CardResultBorderStyle}">
-
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer
-                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenFolderCommand}"
-                    CommandParameter="{Binding .}" />
-                        </Border.GestureRecognizers>
-
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
-
-                            <Border
-                    WidthRequest="52"
-                    HeightRequest="52"
-                    StrokeThickness="0"
-                    BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#25253A}">
-
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="16" />
-                                </Border.StrokeShape>
-
-                                <Label
-                        Text="📁"
-                        FontSize="24"
+    <Grid RowDefinitions="Auto,*">
+        <Border Margin="16,12,16,12" HeightRequest="56" Style="{StaticResource TileStyle}">
+            <Grid>
+                <Grid Padding="14,0" ColumnDefinitions="44,*" ColumnSpacing="12">
+                    <Path
+                        Data="{x:Static controls:Icons.PlusGeometry}"
                         HorizontalOptions="Center"
-                        VerticalOptions="Center" />
-                            </Border>
+                        Stroke="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        Style="{StaticResource LineIconStyle}" />
+                    <Label
+                        Grid.Column="1"
+                        Text="{x:Static strings:AppResources.Common_NewFolder}"
+                        TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        VerticalOptions="Center"
+                        AutomationProperties.IsInAccessibleTree="False" />
+                </Grid>
 
-                            <VerticalStackLayout Grid.Column="1" Spacing="5">
-                                <Label
-                        Text="{Binding Name}"
-                        FontSize="16"
-                        FontAttributes="Bold" />
+                <controls:TapArea
+                    SemanticProperties.Description="{x:Static strings:AppResources.Common_NewFolder}"
+                    Command="{Binding CreateFolderCommand}" />
+            </Grid>
+        </Border>
 
-                                <Label
-                        Text="{Binding CreatedAtText}"
-                        FontSize="12"
-                        TextColor="Gray" />
-                            </VerticalStackLayout>
-
-                            <Label
-                    Grid.Column="2"
-                    Text="›"
-                    FontSize="28"
-                    TextColor="Gray"
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding Folders}"
+            SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label
+                    Text="{x:Static strings:AppResources.Folder_EmptyView}"
+                    Style="{StaticResource MetaLabelStyle}"
+                    HorizontalOptions="Center"
                     VerticalOptions="Center" />
-                        </Grid>
-                    </Border>
-                </SwipeView>
+            </CollectionView.EmptyView>
 
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
-    </CollectionView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:BarcodeFolder">
+                    <Grid Padding="16,0,16,8">
+                        <Border Style="{StaticResource TileStyle}">
+                            <Grid ColumnDefinitions="*,Auto" HeightRequest="68">
+                                <Grid>
+                                    <Grid Padding="14,0,0,0" ColumnDefinitions="44,*" ColumnSpacing="12">
+                                        <Image Source="folder.png" WidthRequest="44" HeightRequest="44" VerticalOptions="Center" />
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                            <Label
+                                                Text="{Binding Name}"
+                                                LineBreakMode="TailTruncation"
+                                                MaxLines="1"
+                                                AutomationProperties.IsInAccessibleTree="False" />
+                                            <Label Text="{Binding CountText}" Style="{StaticResource MetaLabelStyle}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+
+                                    <controls:TapArea
+                                        SemanticProperties.Description="{Binding Name}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenFolderCommand, x:DataType=ContentPage}"
+                                        CommandParameter="{Binding .}" />
+                                </Grid>
+
+                                <controls:IconButton
+                                    Grid.Column="1"
+                                    VerticalOptions="Center"
+                                    Icon="{x:Static controls:Icons.Trash}"
+                                    IconColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}"
+                                    Description="{x:Static strings:AppResources.Common_Delete}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteFolderCommand, x:DataType=ContentPage}"
+                                    CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
 </ContentPage>

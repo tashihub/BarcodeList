@@ -16,6 +16,12 @@ public partial class Gs1128ResultView : ContentPage
     /// </summary>
     private bool _rotationInitialized;
 
+    /// <summary>
+    /// 開いた時に自動で縦向きにした場合、バーコードのサイズがレイアウトに反映されたらスクロールする。
+    /// 開いた直後の位置のままだとバーコードの下端がタブバーの裏に隠れ、全体を写せずスキャンできないため。
+    /// </summary>
+    private bool _scrollToBarcodeAfterLayout;
+
     public Gs1128ResultView(Gs1128ResultViewModel viewModel)
 	{
 		InitializeComponent();
@@ -26,6 +32,7 @@ public partial class Gs1128ResultView : ContentPage
 
         // 画面サイズ(端末の向きなど)が変わったら、表示領域に合わせてサイズを計算し直す
         SizeChanged += (_, _) => RenderBarcode();
+        gs1GraphicsView.SizeChanged += OnGraphicsViewSizeChanged;
     }
 
     private bool _isInitialized = false;
@@ -47,9 +54,21 @@ public partial class Gs1128ResultView : ContentPage
             // その後はユーザーが回転ボタンで切り替えられる。
             _viewModel.IsRotated = BarcodeLayout.NeedsRotation(matrix.Width, GetAvailableWidth());
             _rotationInitialized = true;
+            _scrollToBarcodeAfterLayout = _viewModel.IsRotated;
         }
 
         RenderBarcode();
+    }
+
+    private void OnGraphicsViewSizeChanged(object? sender, EventArgs e)
+    {
+        // 縦向きのサイズがまだレイアウトに反映されていない間は、スクロール位置を計算できないので待つ
+        if (!_scrollToBarcodeAfterLayout || !_viewModel.IsRotated
+            || Math.Abs(gs1GraphicsView.Height - gs1GraphicsView.HeightRequest) > 1)
+            return;
+
+        _scrollToBarcodeAfterLayout = false;
+        ScrollToBarcode();
     }
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -57,6 +76,8 @@ public partial class Gs1128ResultView : ContentPage
         if (e.PropertyName != nameof(Gs1128ResultViewModel.IsRotated) || !_rotationInitialized)
             return;
 
+        // ユーザーが切り替えた後は、開いた時の自動スクロールは不要(縦向きにした場合は下で同じスクロールをする)
+        _scrollToBarcodeAfterLayout = false;
         RenderBarcode();
 
         if (_viewModel.IsRotated)
@@ -99,11 +120,15 @@ public partial class Gs1128ResultView : ContentPage
 
         if (_viewModel.IsRotated)
         {
+            // 上下の余白はバーコード自体に含まれるため、枠線に重ならない分だけ空ける
+            gs1GraphicsView.Margin = new Thickness(0, 2);
             gs1GraphicsView.WidthRequest = BarcodeLayout.BarcodeThickness;
-            gs1GraphicsView.HeightRequest = BarcodeLayout.RotatedLength(matrix.Width, GetViewportHeight());
+            gs1GraphicsView.HeightRequest = BarcodeLayout.RotatedLength(
+                GetViewportHeight(), GetReservedHeight(), matrix.Width, DeviceDisplay.Current.MainDisplayInfo.Density);
         }
         else
         {
+            gs1GraphicsView.Margin = new Thickness(0, 12);
             gs1GraphicsView.WidthRequest = BarcodeLayout.HorizontalLength(matrix.Width, GetAvailableWidth());
             gs1GraphicsView.HeightRequest = BarcodeLayout.BarcodeThickness;
         }
@@ -120,8 +145,14 @@ public partial class Gs1128ResultView : ContentPage
             ? Width
             : DeviceDisplay.Current.MainDisplayInfo.Width / DeviceDisplay.Current.MainDisplayInfo.Density;
 
-        return pageWidth - 2 * (20 + 22); // ページPadding(20)とカードBorderPadding(22)を左右分差し引く
+        return pageWidth - pageStack.Padding.HorizontalThickness - 2; // ページの左右の余白と、枠線(1が2本)を差し引く
     }
+
+    /// <summary>
+    /// 回転表示のとき、バーコードの下の回転ボタンまで画面内に見せるために空けておく高さ。
+    /// </summary>
+    private double GetReservedHeight()
+        => 2 * pageStack.Padding.Top + 2 * 3 /* 枠線とその内側の余白 */ + pageStack.Spacing + Math.Max(rotateButton.Height, rotateButton.MinimumHeightRequest);
 
     /// <summary>
     /// 画面の表示領域の高さ。レイアウト前でまだ高さが決まっていない場合は画面全体の高さで代用する。
