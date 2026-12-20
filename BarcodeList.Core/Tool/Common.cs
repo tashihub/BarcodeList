@@ -17,7 +17,7 @@ namespace BarcodeList.Tool
         }
 
         /// <summary>
-        /// EAN-13/EAN-8/UPC-Aで共通のモジュラス10チェックデジットを計算する。
+        /// EAN-13/EAN-8/UPC-A/GTIN-14(GS1のAI:01)で共通のモジュラス10チェックデジットを計算する。
         /// 右端のデータ桁から重み3,1を交互に掛けて合計し、10の補数を返す。
         /// </summary>
         public static int CalculateMod10CheckDigit(string dataDigits)

@@ -241,6 +241,15 @@ namespace BarcodeList.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to GTIN(AI:01)の最後の1桁(チェックデジット)が合っていません。最初の13桁が正しい場合、最後の1桁は「{0}」です.
+        /// </summary>
+        internal static string AiValidate_01_CheckDigit {
+            get {
+                return ResourceManager.GetString("AiValidate_01_CheckDigit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 数量(AI:30)は8桁の数字で入力してください.
         /// </summary>
         internal static string AiValidate_30 {

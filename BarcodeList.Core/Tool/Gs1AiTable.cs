@@ -160,6 +160,12 @@ namespace BarcodeList.Tool
                 case "01":
                     if (value.Length != 14 || !value.All(char.IsDigit))
                         return AppResources.AiValidate_01;
+
+                    // 14桁目はチェックデジット。合わない値は、内容を検証するスキャナや受け取り側のシステムで
+                    // GTINとして扱われず読み取りエラーになるため、作成させない
+                    var expectedCheckDigit = Common.CalculateMod10CheckDigit(value[..13]);
+                    if (value[13] - '0' != expectedCheckDigit)
+                        return string.Format(AppResources.AiValidate_01_CheckDigit, expectedCheckDigit);
                     break;
 
                 case "11":

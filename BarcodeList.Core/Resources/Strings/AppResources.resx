@@ -276,6 +276,7 @@
 	<data name="AiValidate_EnterValue" xml:space="preserve"><value>値を入力してください</value></data>
 	<data name="AiValidate_NonAscii" xml:space="preserve"><value>日本語などASCII以外の文字は使用できません</value></data>
 	<data name="AiValidate_01" xml:space="preserve"><value>GTIN(AI:01)は14桁の数字で入力してください</value></data>
+	<data name="AiValidate_01_CheckDigit" xml:space="preserve"><value>GTIN(AI:01)の最後の1桁(チェックデジット)が合っていません。最初の13桁が正しい場合、最後の1桁は「{0}」です</value></data>
 	<data name="AiValidate_DateFormat" xml:space="preserve"><value>{0}(AI:{1})はYYMMDD形式の6桁の数字で入力してください</value></data>
 	<data name="AiValidate_30" xml:space="preserve"><value>数量(AI:30)は8桁の数字で入力してください</value></data>
 	<data name="AiValidate_Weight" xml:space="preserve"><value>{0}(AI:{1})は6桁の数字で入力してください</value></data>
