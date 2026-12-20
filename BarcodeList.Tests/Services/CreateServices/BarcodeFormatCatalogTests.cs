@@ -19,6 +19,20 @@ public class BarcodeFormatCatalogTests
     }
 
     [Fact]
+    public void ToZXingFormat_MapsEveryCatalogFormatToSameNamedZXingFormat()
+    {
+        // 未対応形式はCODE_128へフォールバックするため、全カタログ形式が名前の一致する形式へ変換されることを確認する
+        static string Normalize(string name) => name.Replace("_", "").ToLowerInvariant();
+
+        foreach (var definition in BarcodeFormatCatalog.All)
+        {
+            var zxingFormat = BarcodeFormatCatalog.ToZXingFormat(definition.Format);
+
+            Assert.Equal(Normalize(definition.Format.ToString()), Normalize(zxingFormat.ToString()));
+        }
+    }
+
+    [Fact]
     public void Find_ReturnsNull_ForUnregisteredFormat()
     {
         // UpcEはこのアプリでは意図的に非対応
@@ -32,6 +46,24 @@ public class BarcodeFormatCatalogTests
         {
             Assert.True(BarcodeFormatCatalog.SupportedFormats.HasFlag(definition.Format));
         }
+    }
+
+    [Fact]
+    public void Placeholder_IsValidInput_ForEveryCatalogFormat()
+    {
+        // 入力例は作成メニューの図柄(SampleValue)にも使うため、そのまま入力して作成できる値でなければならない
+        foreach (var definition in BarcodeFormatCatalog.All)
+        {
+            Assert.Equal("", definition.Validate(definition.Normalize(definition.Placeholder)));
+        }
+    }
+
+    [Fact]
+    public void SampleValue_IncludesCheckDigit_ForFixedLengthFormats()
+    {
+        Assert.Equal("4901234567894", BarcodeFormatCatalog.Find(BarcodeFormat.Ean13)!.SampleValue);
+        Assert.Equal(8, BarcodeFormatCatalog.Find(BarcodeFormat.Ean8)!.SampleValue.Length);
+        Assert.Equal(12, BarcodeFormatCatalog.Find(BarcodeFormat.UpcA)!.SampleValue.Length);
     }
 
     [Fact]

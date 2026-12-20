@@ -31,12 +31,9 @@ namespace BarcodeList
             builder
                 .UseMauiApp<App>()
                 .UseBarcodeReader()
-                .UseMauiMTAdmob()
-                .ConfigureFonts(fonts =>
-                {
-                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                });
+                .UseMauiMTAdmob();
+
+            RemoveNativeFieldDecoration();
 
 #if DEBUG
     		builder.Logging.AddDebug();
@@ -75,6 +72,24 @@ namespace BarcodeList
             builder.Services.AddSingleton<PurchaseService>();
             builder.Services.AddSingleton<InterstitialAdService>();
             return builder.Build();
+        }
+
+        /// <summary>
+        /// 入力欄は塗りの枠(FieldStyle)で示すため、Androidが標準で付ける下線と、
+        /// 下線のぶん上に寄っている文字の余白を消す。
+        /// </summary>
+        private static void RemoveNativeFieldDecoration()
+        {
+#if ANDROID
+            static void Remove(Android.Widget.EditText view)
+            {
+                view.Background = null;
+                view.SetPadding(0, 0, 0, 0);
+            }
+
+            Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("NoDecoration", (handler, _) => Remove(handler.PlatformView));
+            Microsoft.Maui.Handlers.PickerHandler.Mapper.AppendToMapping("NoDecoration", (handler, _) => Remove(handler.PlatformView));
+#endif
         }
 
         private const string LanguagePreferenceKey = "app_language";

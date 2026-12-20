@@ -1,6 +1,7 @@
 ﻿using BarcodeList.Models;
 using BarcodeList.Resources.Strings;
 using BarcodeList.Services;
+using BarcodeList.Services.CreateServices;
 using BarcodeList.Tool;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -15,8 +16,12 @@ namespace BarcodeList.ViewModels
     public partial class ScannedDataViewModel : ObservableObject, IQueryAttributable
     {
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(DisplayName))]
         private BarcodeResult barcodeResult;
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(DisplayName))]
+        [NotifyPropertyChangedFor(nameof(ShowRawValue))]
+        [NotifyPropertyChangedFor(nameof(IsGs1Estimated))]
         private Gs1ParseResult gs1ParseResult = new Gs1ParseResult { IsGs1 = false };
         [ObservableProperty]
         private bool isWebUrl;
@@ -33,9 +38,28 @@ namespace BarcodeList.ViewModels
         [ObservableProperty]
         private ObservableCollection<BarcodeFolder> folders = new();
 
-        public string BarcodeKindText => Gs1ParseResult?.IsGs1 == true ? AppResources.Scan_KindGs1 : AppResources.Scan_KindNormal;
-        public Color BarcodeKindColor => Gs1ParseResult?.IsGs1 == true ? Colors.MediumPurple : Colors.DodgerBlue;
-        public string Gs1ReliabilityText => AppResources.Scan_Gs1ReliabilityText;
+        private bool IsGs1 => Gs1ParseResult?.IsGs1 == true;
+
+        public string DisplayName
+        {
+            get
+            {
+                if (BarcodeResult == null)
+                    return "";
+
+                // GS1-128は物理的にはCode128として読み取られる
+                if (IsGs1 && BarcodeResult.Format == BarcodeFormat.Code128)
+                    return AppResources.Format_Gs1128_Name;
+
+                return BarcodeFormatCatalog.Find(BarcodeResult.Format)?.DisplayName ?? BarcodeResult.Format.ToString();
+            }
+        }
+
+        /// <summary>GS1は内訳で全体が分かるため、分けきれなかった場合だけ元の値も見せる。</summary>
+        public bool ShowRawValue => !IsGs1 || Gs1ParseResult?.CoversRawValue != true;
+
+        /// <summary>区切り文字が無く、内訳の分け方が推定になっているか。</summary>
+        public bool IsGs1Estimated => IsGs1 && Gs1ParseResult?.IsReliable != true;
 
         private readonly FolderService _folderService;
         private readonly AdFrequencyService _adFrequencyService;
@@ -110,7 +134,7 @@ namespace BarcodeList.ViewModels
         {
             if (SelectedFolder == null)
             {
-                await Shell.Current.DisplayAlertAsync(AppResources.Common_FolderNotSelectedTitle, AppResources.Common_FolderNotSelectedMessage, AppResources.Common_OK);
+                await Shell.Current.DisplayAlertAsync("", AppResources.Common_FolderNotSelectedMessage, AppResources.Common_OK);
                 return;
             }
 
@@ -123,7 +147,7 @@ namespace BarcodeList.ViewModels
 
             if (success)
             {
-                await Shell.Current.DisplayAlertAsync(AppResources.Common_SaveSuccessTitle, string.Format(AppResources.Common_SaveSuccessMessage, SelectedFolder.Name), AppResources.Common_OK);
+                await Shell.Current.DisplayAlertAsync("", string.Format(AppResources.Common_SaveSuccessMessage, SelectedFolder.Name), AppResources.Common_OK);
 
                 // バーコードを3回保存するごとに1回、インタースティシャル広告を表示する
                 if (_adFrequencyService.ShouldShowAd("barcode_saved", every: 3))
@@ -133,7 +157,7 @@ namespace BarcodeList.ViewModels
             }
             else
             {
-                await Shell.Current.DisplayAlertAsync(AppResources.Common_SaveFailureTitle, AppResources.Common_SaveFailureMessage, AppResources.Common_OK);
+                await Shell.Current.DisplayAlertAsync("", AppResources.Common_SaveFailureMessage, AppResources.Common_OK);
                 AppLogger.LogWarning("ScannedDataViewModel.Save: SaveToFolderAsync returned false");
             }
         }

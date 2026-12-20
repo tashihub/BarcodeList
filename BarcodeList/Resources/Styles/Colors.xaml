@@ -18,6 +18,18 @@
     <Color x:Key="MidnightBlue">#0B2E86</Color>
     <Color x:Key="OffBlack">#1f1f1f</Color>
 
+    <!-- 画面の下地(Canvas)の上に、枠線(Line)で区切ったマス(Surface)を置く -->
+    <Color x:Key="Canvas">#F0F2F5</Color>
+    <Color x:Key="CanvasDark">#000000</Color>
+    <Color x:Key="Surface">#FFFFFF</Color>
+    <Color x:Key="SurfaceDark">#1C1C1E</Color>
+    <Color x:Key="Line">#CBD1D9</Color>
+    <Color x:Key="LineDark">#48484A</Color>
+
+    <!-- エラー・削除の色 -->
+    <Color x:Key="Danger">#C62828</Color>
+    <Color x:Key="DangerDark">#FF6B6B</Color>
+
     <Color x:Key="Gray100">#E1E1E1</Color>
     <Color x:Key="Gray200">#C8C8C8</Color>
     <Color x:Key="Gray300">#ACACAC</Color>

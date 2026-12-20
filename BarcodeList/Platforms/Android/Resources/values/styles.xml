@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MAUI標準のMauiAppBarLayoutはステータスバーの裏をcolorPrimary(青)で塗るため、Android 15以降では
+         画面の一番上だけ青い帯になる。画面の背景と同じ色に差し替える -->
+    <style name="MauiAppBarLayout" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+        <item name="android:background">@color/app_bar_background</item>
+    </style>
+</resources>

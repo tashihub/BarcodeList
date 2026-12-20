@@ -5,8 +5,8 @@ namespace BarcodeList.Tool
 {
     /// <summary>
     /// ZXing.NetのBitMatrixをGraphicsView上に自前描画するためのIDrawable。
-    /// zxing:BarcodeGeneratorViewはEncodingOptions(GS1Format等)を渡せないため、
-    /// GS1-128のように特殊なエンコードオプションが必要な場合にこちらを使う。
+    /// zxing:BarcodeGeneratorViewはEncodingOptions(GS1Format等)を渡せず、回転表示もできないため、
+    /// GS1-128や回転表示ではこちらを使う。
     /// </summary>
     public class BitMatrixDrawable : IDrawable
     {
@@ -27,45 +27,38 @@ namespace BarcodeList.Tool
             if (Matrix == null || Matrix.Width == 0 || Matrix.Height == 0)
                 return;
 
+            // バーとスペースの幅は読み取りに直結するため、境界をぼかすアンチエイリアスを切り、
+            // 1モジュールを物理ピクセルの整数倍に揃えて描く。以前はモジュール境界の隙間を埋めるために
+            // 黒モジュールを1dpはみ出して描いていたが、そのぶん白スペースが潰れ、
+            // 桁数の多いバーコードでは細い白スペースがほぼ消えて読み取れなくなっていた。
+            canvas.Antialias = false;
             canvas.FillColor = Colors.Black;
 
-            if (Rotated)
-            {
-                var moduleWidth = dirtyRect.Width / Matrix.Height;
-                var moduleLength = dirtyRect.Height / Matrix.Width;
+            // 読み取り方向(BitMatrixの横方向)の長さ。回転時は画面の縦方向になる
+            var length = Rotated ? dirtyRect.Height : dirtyRect.Width;
+            var thickness = Rotated ? dirtyRect.Width : dirtyRect.Height;
 
-                for (var x = 0; x < Matrix.Width; x++)
-                {
-                    for (var y = 0; y < Matrix.Height; y++)
-                    {
-                        if (Matrix[x, y])
-                        {
-                            canvas.FillRectangle(
-                                dirtyRect.X + y * moduleWidth,
-                                dirtyRect.Y + x * moduleLength,
-                                moduleWidth + 1,
-                                moduleLength + 1);
-                        }
-                    }
-                }
-
-                return;
-            }
-
-            var normalModuleWidth = dirtyRect.Width / Matrix.Width;
-            var normalModuleHeight = dirtyRect.Height / Matrix.Height;
+            var density = DeviceDisplay.Current.MainDisplayInfo.Density;
+            var (moduleLength, offset) = BarcodeLayout.FitModulesToPixels(length, Matrix.Width, density);
+            var rowThickness = thickness / Matrix.Height;
 
             for (var y = 0; y < Matrix.Height; y++)
             {
-                for (var x = 0; x < Matrix.Width; x++)
+                var rowStart = y * rowThickness;
+
+                // 連続する黒モジュールは1本の矩形にまとめ、モジュール境界の隙間も重なりも作らない
+                foreach (var (start, count) in BarcodeLayout.BlackRuns(Matrix, y))
                 {
-                    if (Matrix[x, y])
+                    var runStart = (float)(offset + start * moduleLength);
+                    var runLength = (float)(count * moduleLength);
+
+                    if (Rotated)
                     {
-                        canvas.FillRectangle(
-                            dirtyRect.X + x * normalModuleWidth,
-                            dirtyRect.Y + y * normalModuleHeight,
-                            normalModuleWidth + 1,
-                            normalModuleHeight + 1);
+                        canvas.FillRectangle(dirtyRect.X + rowStart, dirtyRect.Y + runStart, rowThickness, runLength);
+                    }
+                    else
+                    {
+                        canvas.FillRectangle(dirtyRect.X + runStart, dirtyRect.Y + rowStart, runLength, rowThickness);
                     }
                 }
             }

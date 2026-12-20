@@ -41,6 +41,23 @@ public class Gs1ParserTests
     }
 
     [Fact]
+    public void CoversRawValue_IsTrue_WhenEveryPartIsParsed()
+    {
+        var raw = "01" + "12345678901231" + "10" + "LOT1" + (char)29 + "17" + "261231";
+
+        Assert.True(Gs1Parser.ParseRaw(raw).CoversRawValue);
+    }
+
+    [Fact]
+    public void CoversRawValue_IsFalse_WhenUnknownAiIsLeftUnparsed()
+    {
+        // 未知のAI(99)で解析が止まると、残りは内訳に出ない。元の値を見せないと情報が欠ける
+        var raw = "01" + "12345678901231" + "99" + "ABC";
+
+        Assert.False(Gs1Parser.ParseRaw(raw).CoversRawValue);
+    }
+
+    [Fact]
     public void ParseRaw_ReturnsEmptyResult_ForEmptyInput()
     {
         var result = Gs1Parser.ParseRaw("");

@@ -88,8 +88,24 @@ namespace BarcodeList.ViewModels.Details
             });
         }
 
+        /// <summary>行の「⋮」から、名前の編集と削除を選ぶ。</summary>
         [RelayCommand]
-        private async Task RenameBarcode(SavedBarcode barcode)
+        private async Task ShowMenu(SavedBarcode barcode)
+        {
+            var action = await Shell.Current.DisplayActionSheetAsync(
+                barcode.DisplayTitle,
+                AppResources.Common_Cancel,
+                null, // 削除もボタンではなく一覧に並べ、選択肢を1か所にまとめる
+                AppResources.Common_RenamePromptTitle,
+                AppResources.Common_Delete);
+
+            if (action == AppResources.Common_Delete)
+                await DeleteBarcodeAsync(barcode);
+            else if (action == AppResources.Common_RenamePromptTitle)
+                await RenameBarcodeAsync(barcode);
+        }
+
+        private async Task RenameBarcodeAsync(SavedBarcode barcode)
         {
             if (barcode == null)
             {
@@ -99,6 +115,8 @@ namespace BarcodeList.ViewModels.Details
             string? newName = await Shell.Current.DisplayPromptAsync(
                 AppResources.Common_RenamePromptTitle,
                 AppResources.Common_RenamePromptMessage,
+                AppResources.Common_OK,
+                AppResources.Common_Cancel,
                 initialValue: barcode.Name ?? "");
 
             if (newName == null)
@@ -117,8 +135,7 @@ namespace BarcodeList.ViewModels.Details
             }
         }
 
-        [RelayCommand]
-        private async Task DeleteBarcode(SavedBarcode barcode)
+        private async Task DeleteBarcodeAsync(SavedBarcode barcode)
         {
             if (barcode == null)
             {

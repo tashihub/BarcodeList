@@ -33,6 +33,17 @@ public class CommonTests
     }
 
     [Theory]
+    [InlineData(2026, 12, 20, 8, 5, "8:05")]    // 今日は時刻
+    [InlineData(2026, 12, 19, 23, 59, "12/19")] // 今年は月日
+    [InlineData(2025, 1, 2, 3, 4, "2025/1/2")]  // 去年以前は年も
+    public void FormatShortDate_ShowsOnlyWhatIsNeeded(int year, int month, int day, int hour, int minute, string expected)
+    {
+        var now = new DateTime(2026, 12, 20, 12, 0, 0);
+
+        Assert.Equal(expected, Common.FormatShortDate(new DateTime(year, month, day, hour, minute, 0), now));
+    }
+
+    [Theory]
     [InlineData("https://example.com", true)]
     [InlineData("http://example.com/path?query=1", true)]
     [InlineData("ftp://example.com", false)]

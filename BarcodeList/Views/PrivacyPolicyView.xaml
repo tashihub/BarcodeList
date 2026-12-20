@@ -4,14 +4,14 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:strings="clr-namespace:BarcodeList.Resources.Strings;assembly=BarcodeList.Core"
-    Title="{x:Static strings:AppResources.PrivacyPolicy_Title}"
-    Padding="20"
-    BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#121212}">
+    Title="{x:Static strings:AppResources.PrivacyPolicy_Title}">
 
     <ScrollView>
-        <Label
-            Text="{x:Static strings:AppResources.PrivacyPolicy_Body}"
-            FontSize="14"
-            LineHeight="1.4" />
+        <Border Margin="16,12,16,16" Padding="16" VerticalOptions="Start" Style="{StaticResource TileStyle}">
+            <Label
+                Text="{x:Static strings:AppResources.PrivacyPolicy_Body}"
+                FontSize="14"
+                LineHeight="1.4" />
+        </Border>
     </ScrollView>
 </ContentPage>

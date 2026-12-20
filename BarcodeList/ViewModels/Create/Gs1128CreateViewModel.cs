@@ -13,6 +13,16 @@ using ZXing.Common;
 
 namespace BarcodeList.ViewModels.Create;
 
+/// <summary>GS1-128作成画面で、押すとAIコードが入るボタン1つ分。</summary>
+public partial class AiChip(string ai, string name) : ObservableObject
+{
+    public string Ai { get; } = ai;
+    public string Name { get; } = name;
+
+    [ObservableProperty]
+    private bool isSelected;
+}
+
 public partial class Gs1128CreateViewModel : ObservableObject
 {
     [ObservableProperty]
@@ -32,10 +42,11 @@ public partial class Gs1128CreateViewModel : ObservableObject
     public bool HasElements => Elements.Count > 0;
 
     /// <summary>
-    /// 対応AIコード一覧(参考表示用)。ここにないAIコードも作成はできるが、
+    /// 名前で選べるAIコード。ここにないAIコードも直接入力すれば作成できるが、
     /// このアプリでの再読み込み時の内訳表示は保証されない。
     /// </summary>
-    public IReadOnlyList<Gs1AiReferenceItem> KnownAiReference { get; } = Gs1AiTable.GetReferenceList();
+    public IReadOnlyList<AiChip> AiChips { get; } =
+        Gs1AiTable.GetReferenceList().Select(item => new AiChip(item.Ai, item.Name)).ToList();
 
     /// <summary>
     /// 入力中のAIコードが既知AIかどうかをリアルタイムで表示するためのヒント文言(名前+入力形式)。
@@ -49,7 +60,7 @@ public partial class Gs1128CreateViewModel : ObservableObject
 
             var name = Gs1AiTable.GetAiName(NewAiCode);
             var formatHint = Gs1AiTable.GetFormatHint(NewAiCode);
-            return string.IsNullOrEmpty(formatHint) ? $"→ {name}" : $"→ {name}({formatHint})";
+            return string.IsNullOrEmpty(formatHint) ? name : $"{name}  {formatHint}";
         }
     }
 
@@ -83,9 +94,19 @@ public partial class Gs1128CreateViewModel : ObservableObject
 
     partial void OnNewAiCodeChanged(string value)
     {
+        foreach (var chip in AiChips)
+            chip.IsSelected = chip.Ai == value;
+
         OnPropertyChanged(nameof(NewAiNameHint));
         OnPropertyChanged(nameof(NewAiValueKeyboard));
         OnPropertyChanged(nameof(NewAiValueMaxLength));
+    }
+
+    [RelayCommand]
+    private void SelectAi(AiChip chip)
+    {
+        NewAiCode = chip.Ai;
+        ErrorMessage = "";
     }
 
     [RelayCommand]

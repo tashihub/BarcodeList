@@ -102,20 +102,17 @@
 	<data name="Common_OK" xml:space="preserve"><value>OK</value></data>
 	<data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
 	<data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
-	<data name="Common_RenameSwipeAction" xml:space="preserve"><value>Edit Name</value></data>
+	<data name="Common_More" xml:space="preserve"><value>More</value></data>
 	<data name="Common_RenamePromptTitle" xml:space="preserve"><value>Edit Name</value></data>
-	<data name="Common_RenamePromptMessage" xml:space="preserve"><value>Enter a name for this barcode (leave empty to remove the name)</value></data>
+	<data name="Common_RenamePromptMessage" xml:space="preserve"><value>Leave empty for no name</value></data>
 	<data name="Common_CreateButton" xml:space="preserve"><value>Create</value></data>
-	<data name="Common_FolderNotSelectedTitle" xml:space="preserve"><value>No Folder Selected</value></data>
-	<data name="Common_FolderNotSelectedMessage" xml:space="preserve"><value>Please select a folder to save to.</value></data>
-	<data name="Common_SaveSuccessTitle" xml:space="preserve"><value>Saved</value></data>
-	<data name="Common_SaveSuccessMessage" xml:space="preserve"><value>Saved the barcode to the folder "{0}".</value></data>
-	<data name="Common_SaveFailureTitle" xml:space="preserve"><value>Save Failed</value></data>
-	<data name="Common_SaveFailureMessage" xml:space="preserve"><value>Failed to save the barcode.</value></data>
-	<data name="Common_SelectFolderPickerTitle" xml:space="preserve"><value>Select Folder</value></data>
-	<data name="Common_AddNewFolderButton" xml:space="preserve"><value>+ Create New Folder</value></data>
-	<data name="Common_FolderCreatePromptTitle" xml:space="preserve"><value>Create Folder</value></data>
-	<data name="Common_FolderCreatePromptMessage" xml:space="preserve"><value>Please enter a folder name</value></data>
+	<data name="Common_Save" xml:space="preserve"><value>Save</value></data>
+	<data name="Common_FolderNotSelectedMessage" xml:space="preserve"><value>Choose a folder</value></data>
+	<data name="Common_SaveSuccessMessage" xml:space="preserve"><value>Saved to "{0}"</value></data>
+	<data name="Common_SaveFailureMessage" xml:space="preserve"><value>Couldn't save</value></data>
+	<data name="Common_SelectFolderPickerTitle" xml:space="preserve"><value>Folder</value></data>
+	<data name="Common_NewFolder" xml:space="preserve"><value>New Folder</value></data>
+	<data name="Common_FolderCreatePromptMessage" xml:space="preserve"><value>Folder name</value></data>
 
 	<!-- Tabs -->
 	<data name="Tab_Create" xml:space="preserve"><value>Create</value></data>
@@ -125,33 +122,21 @@
 	<data name="Tab_Settings" xml:space="preserve"><value>Settings</value></data>
 
 	<!-- Settings -->
-	<data name="Settings_Description" xml:space="preserve"><value>Manage app settings</value></data>
-	<data name="Settings_RemoveAdsTitle" xml:space="preserve"><value>Remove Ads</value></data>
-	<data name="Settings_RemoveAdsDescription" xml:space="preserve"><value>Purchase to remove all ads</value></data>
 	<data name="Settings_RemoveAdsButton" xml:space="preserve"><value>Remove Ads</value></data>
 	<data name="Settings_RestorePurchasesButton" xml:space="preserve"><value>Restore Purchases</value></data>
-	<data name="Settings_AppInfoTitle" xml:space="preserve"><value>App Info</value></data>
-	<data name="Settings_AppVersionFormat" xml:space="preserve"><value>Version {0}</value></data>
-	<data name="Settings_ComingSoonTitle" xml:space="preserve"><value>Coming Soon</value></data>
-	<data name="Settings_ComingSoonMessage" xml:space="preserve"><value>This feature is coming soon. Please check back later.</value></data>
-	<data name="Settings_AdsRemovedStatus" xml:space="preserve"><value>Ads are removed. Thank you for your purchase.</value></data>
-	<data name="Settings_PurchaseSuccessTitle" xml:space="preserve"><value>Purchase Complete</value></data>
-	<data name="Settings_PurchaseSuccessMessage" xml:space="preserve"><value>Ads removed. Thank you for your purchase.</value></data>
-	<data name="Settings_PurchaseFailedTitle" xml:space="preserve"><value>Purchase Failed</value></data>
-	<data name="Settings_PurchaseFailedMessage" xml:space="preserve"><value>The purchase could not be completed. Please try again later.</value></data>
-	<data name="Settings_RestoreSuccessTitle" xml:space="preserve"><value>Restore Complete</value></data>
-	<data name="Settings_RestoreSuccessMessage" xml:space="preserve"><value>Your purchase has been restored.</value></data>
-	<data name="Settings_RestoreNothingTitle" xml:space="preserve"><value>No Purchases Found</value></data>
-	<data name="Settings_RestoreNothingMessage" xml:space="preserve"><value>No purchases were found to restore.</value></data>
-	<data name="Settings_PurchaseNotSupportedMessage" xml:space="preserve"><value>In-app purchases are not available on this platform.</value></data>
+	<data name="Settings_Version" xml:space="preserve"><value>Version</value></data>
+	<data name="Settings_AdsRemovedStatus" xml:space="preserve"><value>Ads removed</value></data>
+	<data name="Settings_PurchaseSuccessMessage" xml:space="preserve"><value>Ads removed. Thank you!</value></data>
+	<data name="Settings_PurchaseFailedMessage" xml:space="preserve"><value>Something went wrong. Try again later.</value></data>
+	<data name="Settings_RestoreSuccessMessage" xml:space="preserve"><value>Purchase restored</value></data>
+	<data name="Settings_RestoreNothingMessage" xml:space="preserve"><value>No purchases to restore</value></data>
+	<data name="Settings_PurchaseNotSupportedMessage" xml:space="preserve"><value>Purchases aren't available on this device</value></data>
 
 	<data name="Settings_LanguageTitle" xml:space="preserve"><value>Language</value></data>
-	<data name="Settings_LanguageDescription" xml:space="preserve"><value>Choose the app's display language. Changes take effect after restarting the app.</value></data>
-	<data name="Settings_LanguageSystemDefault" xml:space="preserve"><value>System Default</value></data>
+	<data name="Settings_LanguageSystemDefault" xml:space="preserve"><value>System</value></data>
 	<data name="Settings_LanguageJapanese" xml:space="preserve"><value>日本語</value></data>
 	<data name="Settings_LanguageEnglish" xml:space="preserve"><value>English</value></data>
-	<data name="Settings_LanguageRestartTitle" xml:space="preserve"><value>Restart Required</value></data>
-	<data name="Settings_LanguageRestartMessage" xml:space="preserve"><value>Restart the app for the language change to take effect.</value></data>
+	<data name="Settings_LanguageRestartMessage" xml:space="preserve"><value>Restart the app to apply</value></data>
 
 	<data name="Settings_PrivacyPolicyButton" xml:space="preserve"><value>Privacy Policy</value></data>
 	<data name="PrivacyPolicy_Title" xml:space="preserve"><value>Privacy Policy</value></data>
@@ -178,76 +163,43 @@ This policy may be updated from time to time without prior notice.
 Effective date: July 20, 2026</value></data>
 
 	<!-- Folder -->
-	<data name="Folder_Description" xml:space="preserve"><value>Shows saved barcodes grouped by folder</value></data>
-	<data name="Folder_NewFolderToolbar" xml:space="preserve"><value>New Folder</value></data>
 	<data name="Folder_EmptyView" xml:space="preserve"><value>No folders</value></data>
+	<data name="Folder_CountFormat" xml:space="preserve"><value>{0} saved</value></data>
+	<data name="Folder_DeleteConfirmTitle" xml:space="preserve"><value>Delete “{0}”?</value></data>
+	<data name="Folder_DeleteConfirmMessage" xml:space="preserve"><value>You will also lose access to the {0} saved inside</value></data>
 
 	<!-- FolderDetail -->
-	<data name="FolderDetail_Title" xml:space="preserve"><value>Folder Details</value></data>
-	<data name="FolderDetail_Description" xml:space="preserve"><value>Barcodes in this folder</value></data>
 	<data name="FolderDetail_EmptyView" xml:space="preserve"><value>No barcodes</value></data>
 
 	<!-- History -->
-	<data name="History_Description" xml:space="preserve"><value>List of created and scanned barcodes</value></data>
 	<data name="History_DeleteAllToolbar" xml:space="preserve"><value>Delete All</value></data>
 	<data name="History_EmptyView" xml:space="preserve"><value>No history</value></data>
-	<data name="History_DeleteAllConfirmTitle" xml:space="preserve"><value>Delete All History</value></data>
-	<data name="History_DeleteAllConfirmMessage" xml:space="preserve"><value>This will delete all history. Are you sure? (Barcodes saved to folders will not be deleted)</value></data>
+	<data name="History_DeleteAllConfirmTitle" xml:space="preserve"><value>Delete all history?</value></data>
+	<data name="History_DeleteAllConfirmMessage" xml:space="preserve"><value>Barcodes saved in folders are kept</value></data>
 
 	<!-- CreateMenu -->
-	<data name="CreateMenu_Description" xml:space="preserve"><value>Select the type of barcode you want to create</value></data>
-	<data name="CreateMenu_Gs1Title" xml:space="preserve"><value>GS1-128</value></data>
-	<data name="CreateMenu_Gs1Subtitle" xml:space="preserve"><value>For AI codes such as GTIN, lot number, and expiration date</value></data>
 
 	<!-- Scan -->
-	<data name="Scan_HeaderTitle" xml:space="preserve"><value>Barcode Scan</value></data>
-	<data name="Scan_ResultTitle" xml:space="preserve"><value>Scan Result</value></data>
-	<data name="Scan_RawDataLabel" xml:space="preserve"><value>Raw Data</value></data>
-	<data name="Scan_BarcodeTypeLabel" xml:space="preserve"><value>Barcode Type</value></data>
-	<data name="Scan_KindGs1" xml:space="preserve"><value>GS1 Barcode</value></data>
-	<data name="Scan_KindNormal" xml:space="preserve"><value>Standard Barcode</value></data>
-	<data name="Scan_Gs1ReliabilityText" xml:space="preserve"><value>Simplified parsing: may not be fully accurate.</value></data>
-	<data name="Scan_AiAnalysisTitle" xml:space="preserve"><value>AI Code Analysis</value></data>
-	<data name="Scan_SaveButton" xml:space="preserve"><value>Save This Scan Result</value></data>
+	<data name="Scan_Gs1ReliabilityText" xml:space="preserve"><value>This breakdown is estimated</value></data>
+	<data name="Scan_Torch" xml:space="preserve"><value>Flashlight</value></data>
 
 	<!-- Create (generic) -->
-	<data name="Create_TypeLabel" xml:space="preserve"><value>Type</value></data>
 	<data name="Create_ValueLabel" xml:space="preserve"><value>Value</value></data>
 	<data name="Create_SelectFormatError" xml:space="preserve"><value>Please select a format</value></data>
 	<data name="Create_EnterValueError" xml:space="preserve"><value>Please enter a value</value></data>
 	<data name="Create_EncodeError" xml:space="preserve"><value>This barcode could not be created. Please review your input.</value></data>
-	<data name="Create_DefaultTitle" xml:space="preserve"><value>Create Barcode</value></data>
-	<data name="Create_TitleFormat" xml:space="preserve"><value>Create {0}</value></data>
 
 	<!-- Result (generic) -->
-	<data name="Result_DefaultTitle" xml:space="preserve"><value>Barcode Result</value></data>
-	<data name="Result_TitleFormat" xml:space="preserve"><value>{0} Result</value></data>
-	<data name="Result_Preview" xml:space="preserve"><value>Preview</value></data>
-	<data name="Result_RawData" xml:space="preserve"><value>Raw Data</value></data>
-	<data name="Result_FormatLabelFormat" xml:space="preserve"><value>Format: {0}</value></data>
-	<data name="Result_NameLabel" xml:space="preserve"><value>Name (optional)</value></data>
-	<data name="Result_NamePlaceholder" xml:space="preserve"><value>e.g. Office Wi-Fi</value></data>
-	<data name="Result_SaveFolderLabel" xml:space="preserve"><value>Save to Folder</value></data>
-	<data name="Result_SaveButton" xml:space="preserve"><value>Save This Barcode</value></data>
+	<data name="Result_RotateButton" xml:space="preserve"><value>Show vertically</value></data>
+	<data name="Result_RotateBackButton" xml:space="preserve"><value>Show horizontally</value></data>
+	<data name="Result_NamePlaceholder" xml:space="preserve"><value>Name (optional)</value></data>
 
 	<!-- Gs1Create -->
-	<data name="Gs1Create_Title" xml:space="preserve"><value>Create GS1-128</value></data>
-	<data name="Gs1Create_Description" xml:space="preserve"><value>Add an AI code (2-4 digits) and value one at a time. Any AI code can be added.</value></data>
-	<data name="Gs1Create_AddSectionTitle" xml:space="preserve"><value>Add AI Element</value></data>
 	<data name="Gs1Create_AiCodeLabel" xml:space="preserve"><value>AI Code</value></data>
-	<data name="Gs1Create_AiCodePlaceholder" xml:space="preserve"><value>e.g. 01</value></data>
-	<data name="Gs1Create_ValuePlaceholder" xml:space="preserve"><value>e.g. 14971032310685</value></data>
-	<data name="Gs1Create_AddButton" xml:space="preserve"><value>+ Add to List</value></data>
-	<data name="Gs1Create_ElementsListTitle" xml:space="preserve"><value>Added AI Elements</value></data>
-	<data name="Gs1Create_ReferenceTitle" xml:space="preserve"><value>Supported AI Codes</value></data>
-	<data name="Gs1Create_ReferenceDescription" xml:space="preserve"><value>AI codes other than those below can still be created, but this app cannot guarantee it can break them down again when read back.</value></data>
-	<data name="Gs1Create_NoElementsError" xml:space="preserve"><value>Please add at least one AI element</value></data>
+	<data name="Gs1Create_AddButton" xml:space="preserve"><value>Add</value></data>
+	<data name="Gs1Create_NoElementsError" xml:space="preserve"><value>Add an AI code and value</value></data>
 
 	<!-- Gs1Result -->
-	<data name="Gs1Result_Title" xml:space="preserve"><value>GS1-128 Result</value></data>
-	<data name="Gs1Result_AiCodeTitle" xml:space="preserve"><value>AI Code</value></data>
-	<data name="Gs1Result_FormatLabel" xml:space="preserve"><value>Format: GS1-128 / Code128</value></data>
-	<data name="Gs1Result_SaveButton" xml:space="preserve"><value>Save This GS1-128</value></data>
 
 	<!-- Gs1 AI table: names -->
 	<data name="AiName_01" xml:space="preserve"><value>GTIN</value></data>
@@ -264,16 +216,17 @@ Effective date: July 20, 2026</value></data>
 	<data name="AiName_Unknown" xml:space="preserve"><value>Unknown AI</value></data>
 
 	<!-- Gs1 AI table: hints -->
-	<data name="AiHint_01" xml:space="preserve"><value>14-digit number (GTIN)</value></data>
-	<data name="AiHint_TextMax20" xml:space="preserve"><value>Up to 20 characters</value></data>
-	<data name="AiHint_Date" xml:space="preserve"><value>6-digit number in YYMMDD format</value></data>
-	<data name="AiHint_30" xml:space="preserve"><value>8-digit number</value></data>
-	<data name="AiHint_Weight" xml:space="preserve"><value>6-digit number</value></data>
+	<data name="AiHint_01" xml:space="preserve"><value>14 digits</value></data>
+	<data name="AiHint_TextMax20" xml:space="preserve"><value>up to 20 characters</value></data>
+	<data name="AiHint_Date" xml:space="preserve"><value>6 digits, YYMMDD</value></data>
+	<data name="AiHint_30" xml:space="preserve"><value>8 digits</value></data>
+	<data name="AiHint_Weight" xml:space="preserve"><value>6 digits</value></data>
 
 	<!-- Gs1 AI table: validation -->
 	<data name="AiValidate_EnterValue" xml:space="preserve"><value>Please enter a value</value></data>
 	<data name="AiValidate_NonAscii" xml:space="preserve"><value>Non-ASCII characters (e.g. Japanese) cannot be used</value></data>
 	<data name="AiValidate_01" xml:space="preserve"><value>GTIN (AI:01) must be a 14-digit number</value></data>
+	<data name="AiValidate_01_CheckDigit" xml:space="preserve"><value>The last digit (check digit) of the GTIN (AI:01) is incorrect. If the first 13 digits are correct, the last digit should be {0}</value></data>
 	<data name="AiValidate_DateFormat" xml:space="preserve"><value>{0} (AI:{1}) must be a 6-digit number in YYMMDD format</value></data>
 	<data name="AiValidate_30" xml:space="preserve"><value>Quantity (AI:30) must be an 8-digit number</value></data>
 	<data name="AiValidate_Weight" xml:space="preserve"><value>{0} (AI:{1}) must be a 6-digit number</value></data>
@@ -283,35 +236,24 @@ Effective date: July 20, 2026</value></data>
 
 	<!-- BarcodeFormatCatalog: names / placeholders / hints -->
 	<data name="Format_QrCode_Name" xml:space="preserve"><value>QR Code</value></data>
-	<data name="Format_QrCode_Placeholder" xml:space="preserve"><value>e.g. https://example.com</value></data>
-	<data name="Format_FreeText_Hint" xml:space="preserve"><value>Any text</value></data>
+	<data name="Format_FreeText_Hint" xml:space="preserve"><value>Text, URL, etc.</value></data>
 	<data name="Format_Code128_Name" xml:space="preserve"><value>Code128</value></data>
-	<data name="Format_AlphaNumPlaceholder" xml:space="preserve"><value>e.g. ABC123</value></data>
-	<data name="Format_AsciiOnly_Hint" xml:space="preserve"><value>ASCII characters (no Japanese) (very long input may not scan reliably)</value></data>
+	<data name="Format_AsciiOnly_Hint" xml:space="preserve"><value>Latin letters, numbers and symbols</value></data>
 	<data name="Format_Code39_Name" xml:space="preserve"><value>Code39</value></data>
-	<data name="Format_Code39_Placeholder" xml:space="preserve"><value>e.g. ABC-123</value></data>
-	<data name="Format_Code39_Hint" xml:space="preserve"><value>Uppercase letters/numbers and - . space $ / + % (very long input may not scan reliably)</value></data>
+	<data name="Format_Code39_Hint" xml:space="preserve"><value>Uppercase letters, numbers, space and - . $ / + %</value></data>
 	<data name="Format_Ean13_Name" xml:space="preserve"><value>EAN-13 (JAN)</value></data>
-	<data name="Format_Ean13_Placeholder" xml:space="preserve"><value>e.g. 490123456789</value></data>
-	<data name="Format_Ean13_Hint" xml:space="preserve"><value>12-digit number (check digit calculated automatically)</value></data>
+	<data name="Format_Ean13_Hint" xml:space="preserve"><value>12 digits (the 13th is added automatically)</value></data>
 	<data name="Format_Ean8_Name" xml:space="preserve"><value>EAN-8</value></data>
-	<data name="Format_Ean8_Placeholder" xml:space="preserve"><value>e.g. 4901234</value></data>
-	<data name="Format_Ean8_Hint" xml:space="preserve"><value>7-digit number (check digit calculated automatically)</value></data>
+	<data name="Format_Ean8_Hint" xml:space="preserve"><value>7 digits (the 8th is added automatically)</value></data>
 	<data name="Format_UpcA_Name" xml:space="preserve"><value>UPC-A</value></data>
-	<data name="Format_UpcA_Placeholder" xml:space="preserve"><value>e.g. 03600029145</value></data>
-	<data name="Format_UpcA_Hint" xml:space="preserve"><value>11-digit number (check digit calculated automatically)</value></data>
+	<data name="Format_UpcA_Hint" xml:space="preserve"><value>11 digits (the 12th is added automatically)</value></data>
 	<data name="Format_Itf_Name" xml:space="preserve"><value>ITF</value></data>
-	<data name="Format_Itf_Placeholder" xml:space="preserve"><value>e.g. 12345678</value></data>
-	<data name="Format_Itf_Hint" xml:space="preserve"><value>Even number of digits (very long input may not scan reliably)</value></data>
+	<data name="Format_Itf_Hint" xml:space="preserve"><value>Even number of digits</value></data>
 	<data name="Format_Codabar_Name" xml:space="preserve"><value>Codabar</value></data>
-	<data name="Format_Codabar_Placeholder" xml:space="preserve"><value>e.g. A123456A</value></data>
-	<data name="Format_Codabar_Hint" xml:space="preserve"><value>Digits and - $ : / . +, with optional A-D start/stop characters (very long input may not scan reliably)</value></data>
+	<data name="Format_Codabar_Hint" xml:space="preserve"><value>Digits and - $ : / . + (A-D at both ends optional)</value></data>
 	<data name="Format_Code93_Name" xml:space="preserve"><value>Code93</value></data>
 	<data name="Format_DataMatrix_Name" xml:space="preserve"><value>Data Matrix</value></data>
-	<data name="Format_DataMatrix_Placeholder" xml:space="preserve"><value>e.g. any text</value></data>
-	<data name="Format_DataMatrix_Hint" xml:space="preserve"><value>ASCII characters (no Japanese)</value></data>
 	<data name="Format_Pdf417_Name" xml:space="preserve"><value>PDF417</value></data>
-	<data name="Format_Pdf417_Hint" xml:space="preserve"><value>ASCII characters (no Japanese) (very long input may not scan reliably)</value></data>
 	<data name="Format_Aztec_Name" xml:space="preserve"><value>Aztec</value></data>
 	<data name="Format_Gs1128_Name" xml:space="preserve"><value>GS1-128</value></data>
 

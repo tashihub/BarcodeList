@@ -1,4 +1,6 @@
 ﻿using BarcodeList.Resources.Strings;
+using BarcodeList.Services.CreateServices;
+using BarcodeList.Tool;
 using SQLite;
 using System;
 using System.Collections.Generic;
@@ -46,8 +48,10 @@ namespace BarcodeList.Models
         [Indexed(Name = "IX_SavedBarcode_FolderId_CreatedAt", Order = 2)]
         public DateTime CreatedAt { get; set; }
 
+        /// <summary>一覧に出す日付。</summary>
         [Ignore]
-        public string CreatedAtText => CreatedAt.ToString("yyyy/MM/dd HH:mm:ss");
+        public string CreatedAtText => Common.FormatShortDate(CreatedAt, DateTime.Now);
+
         [Ignore]
         public ZXing.Net.Maui.BarcodeFormat BarcodeFormat => (ZXing.Net.Maui.BarcodeFormat)Enum.Parse(typeof(ZXing.Net.Maui.BarcodeFormat), BarcodeType);
 
@@ -56,49 +60,22 @@ namespace BarcodeList.Models
         /// BarcodeTypeをそのまま表示すると常に「Code128」と表示されてしまう。IsGs1の場合はここで補正する。
         /// </summary>
         [Ignore]
-        public string DisplayTypeName => IsGs1 ? AppResources.Format_Gs1128_Name : BarcodeType;
+        public string DisplayTypeName => IsGs1
+            ? AppResources.Format_Gs1128_Name
+            : BarcodeFormatCatalog.Find(BarcodeFormat)?.DisplayName ?? BarcodeType;
 
         /// <summary>
-        /// 一覧表示のタイトルに使う文字列。名前が付いていればそれを、なければ形式名(DisplayTypeName)を表示する。
+        /// 一覧の1行目。名前が付いていればそれを、なければバーコードの値を表示する。
         /// </summary>
         [Ignore]
-        public string DisplayTitle => string.IsNullOrWhiteSpace(Name) ? DisplayTypeName : Name!;
+        public string DisplayTitle => HasName ? Name! : BarcodeValue;
 
         /// <summary>
-        /// 名前が付いているかどうか。付いている場合、一覧では形式名(DisplayTypeName)を補助的に併記する。
+        /// 一覧の2行目。1行目が名前なら値を、値なら形式名を表示する(形式は左の図柄でも分かるため、名前と値を優先する)。
         /// </summary>
         [Ignore]
-        public bool HasName => !string.IsNullOrWhiteSpace(Name);
+        public string DisplaySubtitle => HasName ? BarcodeValue : DisplayTypeName;
 
-        /// <summary>
-        /// 履歴・フォルダ一覧のアイコン枠に表示する、バーコード形式ごとの画像ファイル名(Resources/Images配下)。
-        /// GS1-128は物理的にはCode128として保存されるため、code128.pngが使われる。
-        /// </summary>
-        [Ignore]
-        public string BarcodeTypeIconImage
-        {
-            get
-            {
-                if (!Enum.TryParse<ZXing.Net.Maui.BarcodeFormat>(BarcodeType, out var format))
-                    return "qrcode.png";
-
-                return format switch
-                {
-                    ZXing.Net.Maui.BarcodeFormat.QrCode => "qrcode.png",
-                    ZXing.Net.Maui.BarcodeFormat.Code128 => "code128.png",
-                    ZXing.Net.Maui.BarcodeFormat.Code39 => "code39.png",
-                    ZXing.Net.Maui.BarcodeFormat.Code93 => "code93.png",
-                    ZXing.Net.Maui.BarcodeFormat.Ean13 => "ean13.png",
-                    ZXing.Net.Maui.BarcodeFormat.Ean8 => "ean8.png",
-                    ZXing.Net.Maui.BarcodeFormat.UpcA => "upca.png",
-                    ZXing.Net.Maui.BarcodeFormat.Itf => "itf.png",
-                    ZXing.Net.Maui.BarcodeFormat.Codabar => "codabar.png",
-                    ZXing.Net.Maui.BarcodeFormat.DataMatrix => "datamatrix.png",
-                    ZXing.Net.Maui.BarcodeFormat.Pdf417 => "pdf417.png",
-                    ZXing.Net.Maui.BarcodeFormat.Aztec => "aztec.png",
-                    _ => "qrcode.png",
-                };
-            }
-        }
+        private bool HasName => !string.IsNullOrWhiteSpace(Name);
     }
 }

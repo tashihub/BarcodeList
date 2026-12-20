@@ -17,7 +17,7 @@ namespace BarcodeList.Tool
         }
 
         /// <summary>
-        /// EAN-13/EAN-8/UPC-Aで共通のモジュラス10チェックデジットを計算する。
+        /// EAN-13/EAN-8/UPC-A/GTIN-14(GS1のAI:01)で共通のモジュラス10チェックデジットを計算する。
         /// 右端のデータ桁から重み3,1を交互に掛けて合計し、10の補数を返す。
         /// </summary>
         public static int CalculateMod10CheckDigit(string dataDigits)
@@ -30,6 +30,20 @@ namespace BarcodeList.Tool
                 sum += digit * weight;
             }
             return (10 - (sum % 10)) % 10;
+        }
+
+        /// <summary>
+        /// 一覧用の短い日付。今日は時刻、今年は月日、それより前は年月日だけを出す。
+        /// </summary>
+        public static string FormatShortDate(DateTime value, DateTime now)
+        {
+            // "M/d"の/は表示言語によって別の記号に変わるため、言語によらず同じ見た目に固定する
+            var culture = System.Globalization.CultureInfo.InvariantCulture;
+
+            if (value.Date == now.Date)
+                return value.ToString("H:mm", culture);
+
+            return value.ToString(value.Year == now.Year ? "M/d" : "yyyy/M/d", culture);
         }
 
         /// <summary>

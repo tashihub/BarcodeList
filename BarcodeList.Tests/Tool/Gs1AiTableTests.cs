@@ -67,7 +67,7 @@ public class Gs1AiTableTests
     }
 
     [Theory]
-    [InlineData("12345678901234", true)]  // 14桁の数字
+    [InlineData("04006381333931", true)]  // 14桁の数字(実在するEAN-13 4006381333931をGTIN-14にしたもの)
     [InlineData("1234567890123", false)]  // 13桁(桁数不足)
     [InlineData("1234567890123A", false)] // 数字以外を含む
     public void ValidateValue_ValidatesGtinLengthAndDigitsOnly(string value, bool expectedValid)
@@ -75,6 +75,29 @@ public class Gs1AiTableTests
         var error = Gs1AiTable.ValidateValue("01", value);
 
         Assert.Equal(expectedValid, string.IsNullOrEmpty(error));
+    }
+
+    [Theory]
+    [InlineData("04006381333931", true)]
+    [InlineData("04006381333932", false)] // 14桁目(チェックデジット)だけ違う
+    [InlineData("13924644664944", true)]
+    [InlineData("13924644664946", false)] // 実機テストで作られていた値。正しいチェックデジットは4
+    public void ValidateValue_RequiresMatchingCheckDigit_ForGtin(string value, bool expectedValid)
+    {
+        var error = Gs1AiTable.ValidateValue("01", value);
+
+        Assert.Equal(expectedValid, string.IsNullOrEmpty(error));
+    }
+
+    [Fact]
+    public void ValidateValue_TellsCorrectCheckDigit_WhenGtinCheckDigitDoesNotMatch()
+    {
+        // データ桁"0000000000001"の正しいチェックデジットは7。
+        // エラー文言(日本語/英語)の固定部分には7が含まれないため、7が含まれていれば正しい値を案内できている
+        var error = Gs1AiTable.ValidateValue("01", "00000000000010");
+
+        Assert.Contains("7", error);
+        Assert.NotEqual(Gs1AiTable.ValidateValue("01", "0000000000001"), error); // 桁数エラーとは別の文言
     }
 
     [Theory]

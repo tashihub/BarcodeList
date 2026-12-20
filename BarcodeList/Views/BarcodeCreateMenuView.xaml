@@ -1,78 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="BarcodeList.Views.BarcodeCreateMenuView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:cs="clr-namespace:BarcodeList.Services.CreateServices;assembly=BarcodeList.Core"
-    xmlns:strings="clr-namespace:BarcodeList.Resources.Strings;assembly=BarcodeList.Core"
-    BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#121212}">
+    xmlns:controls="clr-namespace:BarcodeList.Controls"
+    xmlns:viewmodels="clr-namespace:BarcodeList.ViewModels"
+    x:DataType="viewmodels:BarcodeCreateMenuViewModel"
+    Shell.NavBarIsVisible="False">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="18">
-            <Label
-                Text="{x:Static strings:AppResources.CreateMenu_Description}"
-                FontSize="Medium"
-                FontAttributes="Bold"
-                TextColor="Gray" />
+    <ContentPage.Resources>
+        <!-- 正方形の2次元コード。図柄の右に名前を置く -->
+        <DataTemplate x:Key="MatrixTileTemplate" x:DataType="viewmodels:CreateMenuItem">
+            <Border Grid.Row="{Binding Row}" Grid.Column="{Binding Column}" Style="{StaticResource TileStyle}">
+                <Grid>
+                    <Grid Padding="14" ColumnDefinitions="48,*" ColumnSpacing="12">
+                        <controls:SymbolView
+                            Format="{Binding Format}"
+                            Value="{Binding SampleValue}"
+                            InkColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
 
-            <VerticalStackLayout Spacing="10">
-
-                <!-- GS1-128(AI要素の入力が必要なため専用画面。他と同じ見た目で並べる) -->
-                <Border
-                    Padding="16,14"
-                    BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E1E1E}"
-                    StrokeThickness="0">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="16" />
-                    </Border.StrokeShape>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding OpenGs1128CreateCommand}" />
-                    </Border.GestureRecognizers>
-
-                    <Grid ColumnDefinitions="*,Auto">
-                        <VerticalStackLayout Spacing="2">
-                            <Label Text="{x:Static strings:AppResources.CreateMenu_Gs1Title}" FontSize="16" FontAttributes="Bold" />
-                            <Label Text="{x:Static strings:AppResources.CreateMenu_Gs1Subtitle}" FontSize="12" TextColor="Gray" />
-                        </VerticalStackLayout>
-
-                        <Label Grid.Column="1" Text="›" FontSize="26" TextColor="Gray" VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            Text="{Binding Name}"
+                            FontSize="14"
+                            VerticalOptions="Center"
+                            AutomationProperties.IsInAccessibleTree="False" />
                     </Grid>
-                </Border>
 
-                <!-- フォーマットごとのメニュー項目(BarcodeFormatCatalogから自動生成) -->
-                <CollectionView ItemsSource="{Binding Formats}">
-                    <CollectionView.ItemsLayout>
-                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
-                    </CollectionView.ItemsLayout>
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate x:DataType="cs:BarcodeFormatDefinition">
-                            <Border
-                                Padding="16,14"
-                                BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E1E1E}"
-                                StrokeThickness="0">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="16" />
-                                </Border.StrokeShape>
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer
-                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenFormatCreateCommand}"
-                                        CommandParameter="{Binding .}" />
-                                </Border.GestureRecognizers>
+                    <controls:TapArea
+                        SemanticProperties.Description="{Binding Name}"
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:BarcodeCreateMenuViewModel}}, Path=OpenCommand}"
+                        CommandParameter="{Binding .}" />
+                </Grid>
+            </Border>
+        </DataTemplate>
 
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <VerticalStackLayout Spacing="2">
-                                        <Label Text="{Binding DisplayName}" FontSize="16" FontAttributes="Bold" />
-                                        <Label Text="{Binding FormatHint}" FontSize="12" TextColor="Gray" />
-                                    </VerticalStackLayout>
+        <!-- 横長の1次元バーコード。図柄の下に名前を置く -->
+        <DataTemplate x:Key="LinearTileTemplate" x:DataType="viewmodels:CreateMenuItem">
+            <Border Grid.Row="{Binding Row}" Grid.Column="{Binding Column}" Style="{StaticResource TileStyle}">
+                <Grid>
+                    <Grid Padding="0,14,0,10" RowDefinitions="*,Auto" RowSpacing="8">
+                        <controls:SymbolView
+                            Margin="14,0"
+                            Format="{Binding Format}"
+                            IsGs1="{Binding IsGs1}"
+                            Value="{Binding SampleValue}"
+                            InkColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
 
-                                    <Label Grid.Column="1" Text="›" FontSize="26" TextColor="Gray" VerticalOptions="Center" />
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
+                        <Label
+                            Grid.Row="1"
+                            Margin="6,0"
+                            Text="{Binding Name}"
+                            FontSize="14"
+                            HorizontalTextAlignment="Center"
+                            LineBreakMode="TailTruncation"
+                            MaxLines="1"
+                            AutomationProperties.IsInAccessibleTree="False" />
+                    </Grid>
 
+                    <controls:TapArea
+                        SemanticProperties.Description="{Binding Name}"
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:BarcodeCreateMenuViewModel}}, Path=OpenCommand}"
+                        CommandParameter="{Binding .}" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <!-- 形式の説明は書かず、その形式の本物のバーコードを見せて選んでもらう -->
+    <!-- ステータスバーの分はこのGridが避けるため、ScrollViewの高さがそのまま見える範囲になる -->
+    <Grid>
+        <ScrollView x:Name="pageScrollView">
+            <VerticalStackLayout x:Name="pageStack" Padding="16,12,16,16" Spacing="16" MaximumWidthRequest="600">
+                <Grid
+                    x:Name="matrixGrid"
+                    ColumnDefinitions="*,*"
+                    RowDefinitions="76,76"
+                    ColumnSpacing="8"
+                    RowSpacing="8"
+                    BindableLayout.ItemsSource="{Binding MatrixItems}"
+                    BindableLayout.ItemTemplate="{StaticResource MatrixTileTemplate}" />
+
+                <!-- 高さは、画面の高さに合わせてコードビハインドで決め直す -->
+                <Grid
+                    x:Name="linearGrid"
+                    ColumnDefinitions="*,*,*"
+                    HeightRequest="376"
+                    RowDefinitions="*,*,*"
+                    ColumnSpacing="8"
+                    RowSpacing="8"
+                    BindableLayout.ItemsSource="{Binding LinearItems}"
+                    BindableLayout.ItemTemplate="{StaticResource LinearTileTemplate}" />
             </VerticalStackLayout>
-
-        </VerticalStackLayout>
-    </ScrollView>
+        </ScrollView>
+    </Grid>
 </ContentPage>

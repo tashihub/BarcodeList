@@ -45,10 +45,20 @@ public partial class BarcodeResultViewModel : ObservableObject, IQueryAttributab
     public bool IsMatrixFormat => Format is BarcodeFormat.QrCode or BarcodeFormat.DataMatrix or BarcodeFormat.Aztec;
 
     /// <summary>
-    /// EAN-13/EAN-8/UPC-Aのような桁数固定の1次元バーコードかどうか。
-    /// 桁数が短く固定なのでプレビュー枠の余白を減らして表示幅を広げ、読み取りやすくする。
+    /// プレビューを90度回転して縦向きに表示しているか。
+    /// 桁数の多いバーコードは横幅に収めるとバーが細くなり読み取れないことがあるため、
+    /// 縦向きにして画面の高さを使い、バーを太く表示できるようにする。
     /// </summary>
-    public bool IsFixedLengthFormat => Format is BarcodeFormat.Ean13 or BarcodeFormat.Ean8 or BarcodeFormat.UpcA;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(RotateButtonText))]
+    private bool isRotated;
+
+    /// <summary>
+    /// 回転ボタンを表示するか(回転して表示幅が広がる1次元バーコードのみ)。
+    /// </summary>
+    public bool CanRotate => BarcodeLayout.CanRotate(Format);
+
+    public string RotateButtonText => IsRotated ? AppResources.Result_RotateBackButton : AppResources.Result_RotateButton;
 
     private readonly FolderService _folderService;
     private readonly AdFrequencyService _adFrequencyService;
@@ -81,8 +91,14 @@ public partial class BarcodeResultViewModel : ObservableObject, IQueryAttributab
             Format = formatValue;
             OnPropertyChanged(nameof(DisplayName));
             OnPropertyChanged(nameof(IsMatrixFormat));
-            OnPropertyChanged(nameof(IsFixedLengthFormat));
+            OnPropertyChanged(nameof(CanRotate));
         }
+    }
+
+    [RelayCommand]
+    private void ToggleRotation()
+    {
+        IsRotated = !IsRotated;
     }
 
     [RelayCommand]
@@ -127,14 +143,14 @@ public partial class BarcodeResultViewModel : ObservableObject, IQueryAttributab
     {
         if (SelectedFolder == null)
         {
-            await Shell.Current.DisplayAlertAsync(AppResources.Common_FolderNotSelectedTitle, AppResources.Common_FolderNotSelectedMessage, AppResources.Common_OK);
+            await Shell.Current.DisplayAlertAsync("", AppResources.Common_FolderNotSelectedMessage, AppResources.Common_OK);
             return;
         }
 
         bool success = await _folderService.SaveToFolderAsync(BarcodeValue, Format, SelectedFolder, name: Name);
         if (success)
         {
-            await Shell.Current.DisplayAlertAsync(AppResources.Common_SaveSuccessTitle, string.Format(AppResources.Common_SaveSuccessMessage, SelectedFolder.Name), AppResources.Common_OK);
+            await Shell.Current.DisplayAlertAsync("", string.Format(AppResources.Common_SaveSuccessMessage, SelectedFolder.Name), AppResources.Common_OK);
 
             // バーコードを3回保存するごとに1回、インタースティシャル広告を表示する
             if (_adFrequencyService.ShouldShowAd("barcode_saved", every: 3))
@@ -144,7 +160,7 @@ public partial class BarcodeResultViewModel : ObservableObject, IQueryAttributab
         }
         else
         {
-            await Shell.Current.DisplayAlertAsync(AppResources.Common_SaveFailureTitle, AppResources.Common_SaveFailureMessage, AppResources.Common_OK);
+            await Shell.Current.DisplayAlertAsync("", AppResources.Common_SaveFailureMessage, AppResources.Common_OK);
             AppLogger.LogWarning("BarcodeResultViewModel.Save: SaveToFolderAsync returned false");
         }
     }
